@@ -1,37 +1,41 @@
 # ORGANized Records
 
-A Java-based patient record management system designed to demonstrate object-oriented programming, data structures, file handling, and unit testing through a practical medical-record scenario.
+ORGANized Records is a Java-based patient record management system developed to demonstrate object-oriented programming, data structures, file persistence, and unit testing through a practical record-management scenario.
 
-ORGANized Records was developed as a Computer Science CPT project for ICS4U1. The program simulates a simple record-management system that could be used by a small medical practice to organize and retrieve patient information.
+The project was originally created as an **ICS4U1 Computer Science CPT**. It simulates a simple command-line system that allows a small medical practice to create, manage, search, and store patient records.
+
 
 ## Features
 
 * Create new patient records
-* View stored patient records
+* View all stored patient records
 * Search for patients by ID
-* Edit existing patient information
+* Update existing patient information
 * Delete patient records
 * Add medical notes to patients
-* Store patient information between program sessions
-* Text-based menu for interacting with the system
+* Save patient information between program sessions
+* Load saved patient records when the program starts
+* Text-based command-line interface
+* Unit testing with JUnit 5
 
 ## Technologies
 
 * **Java**
+* **Maven**
+* **JUnit 5**
 * **Object-Oriented Programming**
 * **Java Collections Framework**
 * **LinkedList**
 * **ArrayList**
-* **File I/O**
-* **JUnit 5**
+* **Java File I/O**
 
 ## Object-Oriented Design
 
-The project separates responsibilities across several Java classes.
+The project separates responsibilities across several classes.
 
-### Patient
+### `Patient`
 
-Represents an individual patient and stores information such as:
+Represents an individual patient and stores:
 
 * Patient ID
 * Name
@@ -41,45 +45,56 @@ Represents an individual patient and stores information such as:
 
 Each `Patient` contains a collection of `MedicalNote` objects, demonstrating **composition**.
 
-### MedicalNote
+```java
+private List<MedicalNote> notes = new ArrayList<>();
+```
 
-Represents information associated with a patient's medical history, such as:
+### `MedicalNote`
+
+Represents a medical note associated with a patient.
+
+Each note stores:
 
 * Date
-* Doctor's notes
-* Diagnoses
-* Treatments
+* Note contents
 
-### RecordManager
+```java
+public class MedicalNote {
+    private String date;
+    private String note;
+}
+```
 
-Handles the management of patient records, including:
+### `RecordManager`
+
+Manages the collection of patient records and provides operations for:
 
 * Adding patients
-* Searching for patients by ID
+* Searching by patient ID
 * Updating patient information
-* Deleting records
+* Deleting patients
 * Saving records
 * Loading records
 
-Patient records are stored using a:
+Patient records are maintained using a `LinkedList`:
 
 ```java
-LinkedList<Patient>
+private LinkedList<Patient> records = new LinkedList<>();
 ```
 
-A linked list was selected to support straightforward insertion and removal of patient records.
+### `MainMenu`
 
-### MainMenu
+Provides the command-line interface and handles user interaction with the record-management system.
 
-Provides the text-based interface used to interact with the record system.
+### `Main`
 
-### Main
+Contains the application's entry point.
 
-Contains the program's entry point and initializes the system components.
+When the application starts, it creates a `RecordManager`, loads saved patient information, and launches the menu.
 
-### Savable
+### `Savable`
 
-Defines the operations required for saving and loading record information:
+Defines the persistence operations implemented by `RecordManager`.
 
 ```java
 public interface Savable {
@@ -88,39 +103,85 @@ public interface Savable {
 }
 ```
 
-`RecordManager` implements this interface to handle record persistence.
+This allows record persistence responsibilities to be defined through a simple interface.
 
 ## Project Structure
 
 ```text
-src/
-└── main/
-    └── java/
-        └── com/
-            └── organizedrecords/
-                ├── Main.java
-                ├── MainMenu.java
-                ├── Patient.java
-                ├── MedicalNote.java
-                ├── RecordManager.java
-                └── Savable.java
+ORGANized-Records/
+├── data/
+│   └── patients.txt
+│
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       └── com/
+│   │           └── organizedrecords/
+│   │               ├── Main.java
+│   │               ├── MainMenu.java
+│   │               ├── MedicalNote.java
+│   │               ├── Patient.java
+│   │               ├── RecordManager.java
+│   │               └── Savable.java
+│   │
+│   └── test/
+│       └── java/
+│           └── com/
+│               └── organizedrecords/
+│                   ├── PatientTest.java
+│                   └── RecordManagerTest.java
+│
+├── .gitignore
+├── pom.xml
+└── README.md
 ```
 
 ## Running the Program
 
-The application starts from:
+### Requirements
 
-```text
-Main.java
+* Java 17 or newer
+* Maven
+
+Check that Java is installed:
+
+```bash
+java -version
 ```
 
-Run the `main` method:
+Check Maven:
+
+```bash
+mvn -version
+```
+
+### Run from VS Code or IntelliJ
+
+Open:
+
+```text
+src/main/java/com/organizedrecords/Main.java
+```
+
+Then run the `main` method:
 
 ```java
 public static void main(String[] args)
 ```
 
-The program will load the record-management system and display the text-based menu.
+### Run with Maven
+
+Compile and test the project:
+
+```bash
+mvn clean test
+```
+
+Build the project:
+
+```bash
+mvn package
+```
 
 ## Example Menu
 
@@ -129,76 +190,125 @@ The program will load the record-management system and display the text-based me
 
 1. Add Patient
 2. View Records
-3. Search by ID
+3. Search Patient
 4. Update Patient
 5. Delete Patient
 6. Add Medical Note
 0. Save and Exit
 ```
 
-Users select an option to perform the corresponding record-management operation.
+The user selects an option to perform the corresponding record-management operation.
+
+## Data Persistence
+
+Patient information is stored in:
+
+```text
+data/patients.txt
+```
+
+Records are saved using a pipe-separated format:
+
+```text
+patientId|name|age|contact
+```
+
+Example:
+
+```text
+1234567890|Sample Patient|25|4165551234
+```
+
+When the program starts, `RecordManager.load()` reads the file and reconstructs the patient records.
+
+When the user selects **Save and Exit**, `RecordManager.save()` writes the current patient records back to the file.
+
+### Persistence Limitation
+
+The current version permanently stores:
+
+* Patient ID
+* Name
+* Age
+* Contact information
+
+Medical notes are stored in memory while the program is running but are **not currently written to `patients.txt`**. This means medical notes do not persist after the application is closed.
+
+Persistent medical-note storage is a potential future improvement.
 
 ## Data Structures
 
-### LinkedList
+### `LinkedList`
 
-Patient records are maintained using:
+Patient records are stored using:
 
 ```java
 private LinkedList<Patient> records = new LinkedList<>();
 ```
 
-This collection provides the central structure used by `RecordManager` to maintain patient objects.
+The linked list acts as the central collection managed by `RecordManager`.
 
-### ArrayList
+### `ArrayList`
 
-Each patient maintains medical notes using a list of `MedicalNote` objects:
+Each patient maintains medical notes using:
 
 ```java
 private List<MedicalNote> notes = new ArrayList<>();
 ```
 
-This creates a composition relationship between `Patient` and `MedicalNote`.
+This also demonstrates a composition relationship between `Patient` and `MedicalNote`.
 
 ## Testing
 
-The project uses **JUnit 5** to test important record-management functionality.
+The project uses **JUnit 5** to test core record-management functionality.
 
-Testing focuses on operations such as:
+Tests are located in:
 
-* Creating patient records
-* Searching for a patient by ID
-* Adding medical notes
-* Editing patient information
+```text
+src/test/java/com/organizedrecords/
+```
+
+Current tests cover functionality such as:
+
+* Adding patient records
+* Searching for patients by ID
+* Updating patient information
 * Deleting patient records
-* Saving and retrieving records correctly
+* Adding medical notes
+* Saving and loading patient records
 
-Example:
+Run all tests with:
+
+```bash
+mvn test
+```
+
+Example test:
 
 ```java
 @Test
 void testAddNote() {
-    Patient p = new Patient(
+    Patient patient = new Patient(
         "3544456222",
         "Daniyal",
         18,
         "6479118713"
     );
 
-    p.addNote(
+    patient.addNote(
         new MedicalNote(
             "2024-05-12",
             "Annual checkup"
         )
     );
 
-    assertEquals(1, p.getNotes().size());
+    assertEquals(1, patient.getNotes().size());
 }
 ```
 
 ## Concepts Demonstrated
 
-This project demonstrates several core computer science and Java concepts:
+This project demonstrates:
 
 * Object-oriented programming
 * Classes and objects
@@ -208,18 +318,31 @@ This project demonstrates several core computer science and Java concepts:
 * Java collections
 * Linked lists
 * Array lists
-* Searching and record retrieval
 * CRUD operations
+* Searching and record retrieval
 * File persistence
-* Unit testing
+* Maven project organization
+* Unit testing with JUnit 5
+
+## Future Improvements
+
+Possible improvements include:
+
+* Persist medical notes between program sessions
+* Add stronger input validation
+* Prevent duplicate patient IDs
+* Add authentication and user accounts
+* Encrypt stored records
+* Replace text-file storage with a database
+* Add a graphical user interface
+* Improve exception handling
+* Add additional automated tests
 
 ## Purpose
 
-The goal of ORGANized Records is to apply fundamental Java and computer science concepts to a practical problem.
+The goal of ORGANized Records is to apply fundamental Java and computer science concepts to a practical software problem.
 
-The project models how information can be separated into objects, organized using data structures, retrieved through search operations, and managed through a simple user interface.
-
-It is an educational simulation and is **not intended to store real patient information or be used as a production medical-record system**.
+The project demonstrates how information can be represented using objects, organized using data structures, retrieved through search operations, persisted using files, and managed through a command-line interface.
 
 ## Authors
 
