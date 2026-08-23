@@ -347,7 +347,7 @@ The project demonstrates how information can be represented using objects, organ
 ## Authors
 
 **David Abraham**
-**Daniyal Tauseef**
+**& Daniyal Tauseef**
 
 ICS4U1 Computer Science CPT
 June 2025
