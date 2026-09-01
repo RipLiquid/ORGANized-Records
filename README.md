@@ -2,8 +2,6 @@
 
 ORGANized Records is a Java-based patient record management system created as an ICS4U1 Computer Science CPT project. It demonstrates object-oriented programming, Java collections, file persistence, Maven project organization, JUnit 5 testing, and automated CI with GitHub Actions.
 
-> **Educational use only:** This application is not intended to store real medical information or be used in a clinical environment.
-
 ## Features
 
 - Create patient records
