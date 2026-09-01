@@ -184,7 +184,6 @@ ORGANized-Records/
 
 ## Running the Program
 
-<<<<<<< HEAD
 Open and run:
 =======
 ### Requirements
