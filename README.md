@@ -1,73 +1,53 @@
 # ORGANized Records
 
-ORGANized Records is a Java-based patient record management system created as an ICS4U1 Computer Science CPT project. It demonstrates object-oriented programming, Java collections, file persistence, Maven project organization, JUnit 5 testing, and automated CI with GitHub Actions.
+ORGANized Records is a Java-based patient record management system developed as an **ICS4U1 Computer Science CPT** project.
+
+The application demonstrates object-oriented programming, Java collections, file persistence, Maven project organization, JUnit 5 testing, and automated continuous integration with GitHub Actions.
+
+It simulates a simple command-line record management system that allows users to create, search, update, delete, save, and load patient records.
+
 
 ## Features
 
-- Create patient records
-- View all patient records
+- Create new patient records
+- View all stored patient records
 - Search for patients by ID
-- Update patient information
+- Update existing patient information
 - Delete patient records
-- Add medical notes
-- Save and load patient records from `data/patients.txt`
-- JUnit 5 automated tests
+- Add medical notes to patients
+- Save patient information between program sessions
+- Load saved patient records when the program starts
+- Text-based command-line interface
+- Automated testing with JUnit 5
 - GitHub Actions CI on pushes and pull requests to `main`
 
 ## Technologies
 
-- Java 17+
-- Maven
-- JUnit 5
-- GitHub Actions
-- `LinkedList`
-- `ArrayList`
-- Java File I/O
-=======
-ORGANized Records is a Java-based patient record management system developed to demonstrate object-oriented programming, data structures, file persistence, and unit testing through a practical record-management scenario.
-
-The project was originally created as an **ICS4U1 Computer Science CPT**. It simulates a simple command-line system that allows a small medical practice to create, manage, search, and store patient records.
-
-
-## Features
-
-* Create new patient records
-* View all stored patient records
-* Search for patients by ID
-* Update existing patient information
-* Delete patient records
-* Add medical notes to patients
-* Save patient information between program sessions
-* Load saved patient records when the program starts
-* Text-based command-line interface
-* Unit testing with JUnit 5
-
-## Technologies
-
-* **Java**
-* **Maven**
-* **JUnit 5**
-* **Object-Oriented Programming**
-* **Java Collections Framework**
-* **LinkedList**
-* **ArrayList**
-* **Java File I/O**
+- **Java 17+**
+- **Maven**
+- **JUnit 5**
+- **GitHub Actions**
+- **Object-Oriented Programming**
+- **Java Collections Framework**
+- **LinkedList**
+- **ArrayList**
+- **Java File I/O**
 
 ## Object-Oriented Design
 
-The project separates responsibilities across several classes.
+The project separates responsibilities across several Java classes.
 
 ### `Patient`
 
 Represents an individual patient and stores:
 
-* Patient ID
-* Name
-* Age
-* Contact information
-* Medical notes
+- Patient ID
+- Name
+- Age
+- Contact information
+- Medical notes
 
-Each `Patient` contains a collection of `MedicalNote` objects, demonstrating **composition**.
+Each `Patient` contains a collection of `MedicalNote` objects, demonstrating composition.
 
 ```java
 private List<MedicalNote> notes = new ArrayList<>();
@@ -79,8 +59,8 @@ Represents a medical note associated with a patient.
 
 Each note stores:
 
-* Date
-* Note contents
+- Date
+- Note contents
 
 ```java
 public class MedicalNote {
@@ -93,12 +73,12 @@ public class MedicalNote {
 
 Manages the collection of patient records and provides operations for:
 
-* Adding patients
-* Searching by patient ID
-* Updating patient information
-* Deleting patients
-* Saving records
-* Loading records
+- Adding patients
+- Searching by patient ID
+- Updating patient information
+- Deleting patients
+- Saving records
+- Loading records
 
 Patient records are maintained using a `LinkedList`:
 
@@ -127,36 +107,15 @@ public interface Savable {
 }
 ```
 
-This allows record persistence responsibilities to be defined through a simple interface.
->>>>>>> 660f9339d500f5c20d8a99a7cba4ced03aa2e14e
-
 ## Project Structure
 
 ```text
 ORGANized-Records/
-<<<<<<< HEAD
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
 ├── data/
 │   └── patients.txt
-├── src/
-│   ├── main/
-│   │   └── java/com/organizedrecords/
-│   │       ├── Main.java
-│   │       ├── MainMenu.java
-│   │       ├── MedicalNote.java
-│   │       ├── Patient.java
-│   │       ├── RecordManager.java
-│   │       └── Savable.java
-│   └── test/
-│       └── java/com/organizedrecords/
-│           ├── PatientTest.java
-│           └── RecordManagerTest.java
-=======
-├── data/
-│   └── patients.txt
-│
 ├── src/
 │   ├── main/
 │   │   └── java/
@@ -168,15 +127,12 @@ ORGANized-Records/
 │   │               ├── Patient.java
 │   │               ├── RecordManager.java
 │   │               └── Savable.java
-│   │
 │   └── test/
 │       └── java/
 │           └── com/
 │               └── organizedrecords/
 │                   ├── PatientTest.java
 │                   └── RecordManagerTest.java
-│
->>>>>>> 660f9339d500f5c20d8a99a7cba4ced03aa2e14e
 ├── .gitignore
 ├── pom.xml
 └── README.md
@@ -184,14 +140,12 @@ ORGANized-Records/
 
 ## Running the Program
 
-Open and run:
-=======
 ### Requirements
 
-* Java 17 or newer
-* Maven
+- Java 17 or newer
+- Maven
 
-Check that Java is installed:
+Check Java:
 
 ```bash
 java -version
@@ -206,54 +160,24 @@ mvn -version
 ### Run from VS Code or IntelliJ
 
 Open:
->>>>>>> 660f9339d500f5c20d8a99a7cba4ced03aa2e14e
 
 ```text
 src/main/java/com/organizedrecords/Main.java
 ```
 
-<<<<<<< HEAD
-You can run it directly from VS Code or IntelliJ.
-
-If Maven is installed locally:
-
-```bash
-mvn clean test
-mvn package
-```
-
-## Continuous Integration
-
-The workflow at `.github/workflows/ci.yml` automatically runs on every push and pull request to `main`.
-
-It:
-
-1. checks out the repository;
-2. sets up Temurin Java 17;
-3. runs `mvn clean verify`;
-4. fails the workflow if compilation or any JUnit test fails.
-
-Local Maven is **not required for GitHub Actions**; GitHub's runner executes the Maven build in CI.
-
-## Data Persistence
-
-Patient data is stored in:
-=======
 Then run the `main` method:
 
 ```java
 public static void main(String[] args)
 ```
 
-### Run with Maven
-
-Compile and test the project:
+### Run Tests
 
 ```bash
 mvn clean test
 ```
 
-Build the project:
+### Build the Project
 
 ```bash
 mvn package
@@ -273,37 +197,20 @@ mvn package
 0. Save and Exit
 ```
 
-The user selects an option to perform the corresponding record-management operation.
-
 ## Data Persistence
 
 Patient information is stored in:
->>>>>>> 660f9339d500f5c20d8a99a7cba4ced03aa2e14e
 
 ```text
 data/patients.txt
 ```
 
-<<<<<<< HEAD
-Format:
-=======
 Records are saved using a pipe-separated format:
->>>>>>> 660f9339d500f5c20d8a99a7cba4ced03aa2e14e
 
 ```text
 patientId|name|age|contact
 ```
 
-<<<<<<< HEAD
-Medical notes currently exist in memory while the application is running but are not persisted to the text file.
-
-## Authors
-
-**David Abraham**  
-**Daniyal Tauseef**
-
-ICS4U1 Computer Science CPT  
-=======
 Example:
 
 ```text
@@ -318,12 +225,14 @@ When the user selects **Save and Exit**, `RecordManager.save()` writes the curre
 
 The current version permanently stores:
 
-* Patient ID
-* Name
-* Age
-* Contact information
+- Patient ID
+- Name
+- Age
+- Contact information
 
-Medical notes are stored in memory while the program is running but are **not currently written to `patients.txt`**. This means medical notes do not persist after the application is closed.
+Medical notes are stored in memory while the application is running but are **not currently written to `patients.txt`**.
+
+This means medical notes do not persist after the program is closed.
 
 Persistent medical-note storage is a potential future improvement.
 
@@ -347,7 +256,7 @@ Each patient maintains medical notes using:
 private List<MedicalNote> notes = new ArrayList<>();
 ```
 
-This also demonstrates a composition relationship between `Patient` and `MedicalNote`.
+This demonstrates a composition relationship between `Patient` and `MedicalNote`.
 
 ## Testing
 
@@ -359,14 +268,14 @@ Tests are located in:
 src/test/java/com/organizedrecords/
 ```
 
-Current tests cover functionality such as:
+Current tests cover:
 
-* Adding patient records
-* Searching for patients by ID
-* Updating patient information
-* Deleting patient records
-* Adding medical notes
-* Saving and loading patient records
+- Adding patient records
+- Searching for patients by ID
+- Updating patient information
+- Deleting patient records
+- Adding medical notes
+- Record-management behavior
 
 Run all tests with:
 
@@ -374,7 +283,7 @@ Run all tests with:
 mvn test
 ```
 
-Example test:
+Example:
 
 ```java
 @Test
@@ -397,49 +306,81 @@ void testAddNote() {
 }
 ```
 
+## Continuous Integration
+
+The project uses **GitHub Actions** for automated continuous integration.
+
+The workflow is located at:
+
+```text
+.github/workflows/ci.yml
+```
+
+The CI workflow runs automatically on:
+
+- Pushes to `main`
+- Pull requests targeting `main`
+
+The workflow:
+
+1. Checks out the repository
+2. Sets up Temurin Java 17
+3. Runs Maven
+4. Compiles the project
+5. Executes all JUnit tests
+6. Fails if compilation or testing fails
+
+The main CI command is:
+
+```bash
+mvn clean verify
+```
+
+This ensures that every change pushed to the repository is automatically tested.
+
 ## Concepts Demonstrated
 
 This project demonstrates:
 
-* Object-oriented programming
-* Classes and objects
-* Encapsulation
-* Composition
-* Interfaces
-* Java collections
-* Linked lists
-* Array lists
-* CRUD operations
-* Searching and record retrieval
-* File persistence
-* Maven project organization
-* Unit testing with JUnit 5
+- Object-oriented programming
+- Classes and objects
+- Encapsulation
+- Composition
+- Interfaces
+- Java collections
+- Linked lists
+- Array lists
+- CRUD operations
+- Searching and record retrieval
+- File persistence
+- Maven project organization
+- Unit testing with JUnit 5
+- Continuous integration with GitHub Actions
 
 ## Future Improvements
 
 Possible improvements include:
 
-* Persist medical notes between program sessions
-* Add stronger input validation
-* Prevent duplicate patient IDs
-* Add authentication and user accounts
-* Encrypt stored records
-* Replace text-file storage with a database
-* Add a graphical user interface
-* Improve exception handling
-* Add additional automated tests
+- Persist medical notes between program sessions
+- Add stronger input validation
+- Prevent duplicate patient IDs
+- Add authentication and user accounts
+- Encrypt stored records
+- Replace text-file storage with a database
+- Add a graphical user interface
+- Improve exception handling
+- Add additional automated tests
 
 ## Purpose
 
 The goal of ORGANized Records is to apply fundamental Java and computer science concepts to a practical software problem.
 
-The project demonstrates how information can be represented using objects, organized using data structures, retrieved through search operations, persisted using files, and managed through a command-line interface.
+The project demonstrates how information can be represented using objects, organized using data structures, retrieved through search operations, persisted using files, tested automatically, and managed through a command-line interface.
 
 ## Authors
 
-**David Abraham**
-**& Daniyal Tauseef**
+**David Abraham**  
+**Daniyal Tauseef**
 
-ICS4U1 Computer Science CPT
->>>>>>> 660f9339d500f5c20d8a99a7cba4ced03aa2e14e
+ICS4U1 Computer Science CPT  
 June 2025
