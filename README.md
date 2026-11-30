@@ -37,36 +37,14 @@ ORGANized Records is a Java command-line patient record simulation built for the
 
 ## Running the Program
 
-### Requirements
-
-- Java 17 or newer
-- Maven
-
-Check Java:
+Use JDK 17 or newer and Maven. From the repository root, compile and run the terminal app.
 
 ```bash
-java -version
+mvn compile
+java -cp target/classes com.organizedrecords.Main
 ```
 
-Check Maven:
-
-```bash
-mvn -version
-```
-
-### Run from VS Code or IntelliJ
-
-Open:
-
-```text
-src/main/java/com/organizedrecords/Main.java
-```
-
-Then run the `main` method:
-
-```java
-public static void main(String[] args)
-```
+In VS Code or IntelliJ, open [Main.java](src/main/java/com/organizedrecords/Main.java) and run its main method with the repository root as the working directory.
 
 ### Run Tests
 
