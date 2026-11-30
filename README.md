@@ -46,18 +46,6 @@ java -cp target/classes com.organizedrecords.Main
 
 In VS Code or IntelliJ, open [Main.java](src/main/java/com/organizedrecords/Main.java) and run its main method with the repository root as the working directory.
 
-### Run Tests
-
-```bash
-mvn clean test
-```
-
-### Build the Project
-
-```bash
-mvn package
-```
-
 ## Example Menu
 
 ```text
@@ -96,85 +84,11 @@ private List<MedicalNote> notes = new ArrayList<>();
 
 This demonstrates a composition relationship between `Patient` and `MedicalNote`.
 
-## Testing
+## Build, Tests, and CI
 
-The project uses **JUnit 5** to test core record-management functionality.
+Run `mvn clean verify` to package the application and run its JUnit 5 suite. Tests in [src/test/java/com/organizedrecords/](src/test/java/com/organizedrecords/) cover patient records, lookup, updates, deletion, and adding notes.
 
-Tests are located in:
-
-```text
-src/test/java/com/organizedrecords/
-```
-
-Current tests cover:
-
-- Adding patient records
-- Searching for patients by ID
-- Updating patient information
-- Deleting patient records
-- Adding medical notes
-- Record-management behavior
-
-Run all tests with:
-
-```bash
-mvn test
-```
-
-Example:
-
-```java
-@Test
-void testAddNote() {
-    Patient patient = new Patient(
-        "3544456222",
-        "Daniyal",
-        18,
-        "6479118713"
-    );
-
-    patient.addNote(
-        new MedicalNote(
-            "2024-05-12",
-            "Annual checkup"
-        )
-    );
-
-    assertEquals(1, patient.getNotes().size());
-}
-```
-
-## Continuous Integration
-
-The project uses **GitHub Actions** for automated continuous integration.
-
-The workflow is located at:
-
-```text
-.github/workflows/ci.yml
-```
-
-The CI workflow runs automatically on:
-
-- Pushes to `main`
-- Pull requests targeting `main`
-
-The workflow:
-
-1. Checks out the repository
-2. Sets up Temurin Java 17
-3. Runs Maven
-4. Compiles the project
-5. Executes all JUnit tests
-6. Fails if compilation or testing fails
-
-The main CI command is:
-
-```bash
-mvn clean verify
-```
-
-This ensures that every change pushed to the repository is automatically tested.
+The [Java 17 workflow](.github/workflows/ci.yml) runs on pushes and pull requests targeting `main`.
 
 ## Concepts Demonstrated
 
