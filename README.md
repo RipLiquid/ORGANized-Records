@@ -66,9 +66,7 @@ mvn package
 1. Add Patient
 2. View Records
 3. Search Patient
-4. Update Patient
-5. Delete Patient
-6. Add Medical Note
+...
 0. Save and Exit
 ```
 
