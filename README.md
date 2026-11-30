@@ -199,42 +199,7 @@ mvn package
 
 ## Data Persistence
 
-Patient information is stored in:
-
-```text
-data/patients.txt
-```
-
-Records are saved using a pipe-separated format:
-
-```text
-patientId|name|age|contact
-```
-
-Example:
-
-```text
-1234567890|Sample Patient|25|4165551234
-```
-
-When the program starts, `RecordManager.load()` reads the file and reconstructs the patient records.
-
-When the user selects **Save and Exit**, `RecordManager.save()` writes the current patient records back to the file.
-
-### Persistence Limitation
-
-The current version permanently stores:
-
-- Patient ID
-- Name
-- Age
-- Contact information
-
-Medical notes are stored in memory while the application is running but are **not currently written to `patients.txt`**.
-
-This means medical notes do not persist after the program is closed.
-
-Persistent medical-note storage is a potential future improvement.
+The program reads [data/patients.txt](data/patients.txt) at startup and writes it on **Save and Exit**. Each line uses `patientId|name|age|contact`. Medical notes remain in memory for the current session and are discarded when the app closes.
 
 ## Data Structures
 
