@@ -9,17 +9,9 @@ It simulates a simple command-line record management system that allows users to
 
 ## Features
 
-- Create new patient records
-- View all stored patient records
-- Search for patients by ID
-- Update existing patient information
-- Delete patient records
-- Add medical notes to patients
-- Save patient information between program sessions
-- Load saved patient records when the program starts
-- Text-based command-line interface
-- Automated testing with JUnit 5
-- GitHub Actions CI on pushes and pull requests to `main`
+- Create, view, search, update, and delete patient records from the command line.
+- Add medical notes to patient records during a session.
+- Load patient details at startup and write them to disk on Save and Exit.
 
 ## Technologies
 
