@@ -109,34 +109,13 @@ public interface Savable {
 
 ## Project Structure
 
-```text
-ORGANized-Records/
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── data/
-│   └── patients.txt
-├── src/
-│   ├── main/
-│   │   └── java/
-│   │       └── com/
-│   │           └── organizedrecords/
-│   │               ├── Main.java
-│   │               ├── MainMenu.java
-│   │               ├── MedicalNote.java
-│   │               ├── Patient.java
-│   │               ├── RecordManager.java
-│   │               └── Savable.java
-│   └── test/
-│       └── java/
-│           └── com/
-│               └── organizedrecords/
-│                   ├── PatientTest.java
-│                   └── RecordManagerTest.java
-├── .gitignore
-├── pom.xml
-└── README.md
-```
+| Path | Contents |
+|---|---|
+| [src/main/java/com/organizedrecords/](src/main/java/com/organizedrecords/) | Java application |
+| [src/test/java/com/organizedrecords/](src/test/java/com/organizedrecords/) | JUnit tests |
+| [data/patients.txt](data/patients.txt) | Local patient file |
+| [pom.xml](pom.xml) | Maven build |
+| [.github/workflows/ci.yml](.github/workflows/ci.yml) | CI workflow |
 
 ## Running the Program
 
