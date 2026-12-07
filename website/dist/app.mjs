@@ -81,7 +81,7 @@ const processRoutes = {
   undo: {
     work: "Pop the most recent deletion",
     branches: [["Linked list", "Restore the old position"], ["patients.txt", "Rewrite the file"]],
-    results: ["Patient restored to their position", "Restored record written"],
+    results: ["Patient restored to their position"],
     completed: "Patient restored",
   },
   note: {
@@ -168,6 +168,10 @@ function renderProcess({
   $("process-work").textContent = work ?? path.work;
   setProcessState($("process-menu"), phase === "ready" ? "active" : "complete");
   setProcessState($("process-manager"), phase === "ready" ? "idle" : phase === "running" ? "active" : "complete");
+  $("search-efficiency").hidden = route !== "find";
+  $("undo-efficiency").hidden = route !== "undo";
+  $("process-manager-cost").hidden = route !== "undo";
+  $("process-file-cost").hidden = route !== "undo";
 
   const nodes = [$("process-branch-one"), $("process-branch-two")];
   path.branches.forEach(([label, description], index) => {
@@ -363,25 +367,26 @@ function chooseOperation(next, focus = false) {
 function showTrace(progress = false) {
   updateDataViews();
   const count = plural(trace.checked.length, "comparison");
+  const work = `${trace.checked.length} of ${plural(demo.patients.length, "record")} checked`;
   if (trace.match) {
     status(`Found ${trace.match.name} after ${count}.`, true);
     renderProcess({
-      phase: "complete", message: "Patient found", work: `${count} in the linked list`,
+      phase: "complete", message: "Patient found", work,
       outcome: 0, results: [`Returned ${trace.match.name}`],
     });
     showSummary(trace.match);
   } else if (trace.done) {
     status(`Patient not found after ${count}.`);
     renderProcess({
-      phase: "complete", message: "Search finished", work: `${count} in the linked list`,
+      phase: "complete", message: "Search finished", work,
       outcome: 1, results: [null, "No patient returned"],
     });
   } else if (progress) {
     status(`Checked ${trace.checked.at(-1)}. No match yet after ${count}.`);
-    renderProcess({ phase: "running", message: "Searching", work: `Checked ${trace.checked.at(-1)} · ${count}` });
+    renderProcess({ phase: "running", message: "Searching", work });
   } else {
     status(`Searching for ${trace.target}. Compare the first record.`);
-    renderProcess({ phase: "running", message: "Searching", work: count + " so far" });
+    renderProcess({ phase: "running", message: "Searching", work });
   }
   updateButtons();
 }
@@ -442,7 +447,8 @@ function runAction() {
     note: `Added a note for ${patient.name}. Saved ${plural(patient.notes.length, "note")} with the record.`,
   };
   status(messages[operation], true);
-  renderProcess({ phase: "complete" });
+  const results = operation === "undo" ? [null, `Rewrote ${plural(demo.patients.length, "line")}`] : undefined;
+  renderProcess({ phase: "complete", results });
   if (operation === "note") showSummary(patient);
   if (runButton.disabled) $("action-title").focus();
 }
