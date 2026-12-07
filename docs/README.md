@@ -30,7 +30,7 @@ With Python 3 installed, serve the static website from the repository root.
 python -m http.server 8000 --bind 127.0.0.1 --directory website/dist
 ```
 
-Open the [local demo](http://127.0.0.1:8000/). The [live browser demo](https://ripliquid.github.io/ORGANized-Records/) is also available.
+Open the [local code breakdown](http://127.0.0.1:8000/) or visit the [public website](https://ripliquid.github.io/ORGANized-Records/).
 
 ## Build and test
 
