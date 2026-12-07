@@ -7,7 +7,7 @@ const $ = (id) => document.getElementById(id);
 const actions = {
   add: {
     title: "Add Patient",
-    description: "Choose a demo patient and append their details as one line of the file.",
+    description: "Choose a sample patient and append their details as one line of the file.",
     button: "Add and save",
     view: "file",
     java: "The Java program opens the file in append mode, writes the patient, and adds a newline.",
@@ -16,7 +16,7 @@ const actions = {
   },
   find: {
     title: "View Patient",
-    description: "Follow the search one patient at a time until the demo health card number matches.",
+    description: "Follow the search one patient at a time until the sample health card number matches.",
     button: "Start search",
     view: "list",
     java: "The loop returns the first patient whose health card number matches.",
@@ -43,7 +43,7 @@ const actions = {
   },
   note: {
     title: "Add Medical Note",
-    description: "Attach a preset note to a demo patient. The early Java version saves the date and Base64-encoded note on the same line.",
+    description: "Attach a preset note to a sample patient. The early Java version saves the date and Base64-encoded note on the same line.",
     button: "Add medical note",
     view: "file",
     java: "The menu creates a MedicalNote, attaches it to the Patient, and saves the file.",
@@ -316,7 +316,7 @@ function displayAction(preferredPatient) {
     button.setAttribute("aria-pressed", String(button.dataset.operation === operation));
   }
   if (needsPatient) {
-    $("patient-label").textContent = operation === "add" ? "Demo patient" : "Demo health card number";
+    $("patient-label").textContent = operation === "add" ? "Sample patient" : "Sample health card number";
     const options = operation === "add" ? demo.available : demo.patients;
     patientSelect.replaceChildren();
     for (const { id, name } of options) {
@@ -353,7 +353,7 @@ function chooseOperation(next, focus = false) {
   if (next === "undo" && demo.deleted.length === 0) {
     status("The undo stack is empty. Delete a patient first.");
   } else if (next === "add" && demo.available.length === 0) {
-    status("All sample patients are in the file or held for undo. Reset the demo to start over.");
+    status("All sample patients are in the file or held for undo. Reset the records to start over.");
   } else {
     status("Ready.");
   }

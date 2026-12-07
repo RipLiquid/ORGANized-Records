@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Daniyal Tauseef’s walkthrough of the 2025 Grade 12 Java code by David Abraham and Daniyal Tauseef. See how it reads, searches, and writes a text file.">
+  <meta name="description" content="Daniyal Tauseef’s interactive breakdown of the 2025 Grade 12 Java code by David Abraham and Daniyal Tauseef. See how it reads, searches, and writes a text file.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
-  <title>ORGANized Records | Grade 12 Java walkthrough</title>
+  <title>ORGANized Records | Java Code Breakdown</title>
   <link rel="stylesheet" href="./styles.css?v=demo-roster">
-  <script type="module" src="./app.mjs?v=public-roster"></script>
+  <script type="module" src="./app.mjs?v=code-breakdown"></script>
 </head>
 <body>
-  <a class="skip" href="#demo">Skip to the demo</a>
+  <a class="skip" href="#demo">Skip to the code breakdown</a>
   <header class="site-header" id="top">
     <div class="shell header-inner">
       <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">▤</span><span>ORGANized Records</span></a>
       <nav aria-label="Main navigation">
-        <a href="#demo">Demo</a>
+        <a href="#demo">Code Breakdown</a>
         <a href="#course">ICS4U map</a>
         <a class="header-curriculum" href="https://www.edu.gov.on.ca/eng/curriculum/secondary/computer10to12_2008.pdf#page=57">Ontario curriculum</a>
       </nav>
@@ -31,7 +31,7 @@
           <h1>ORGANized<br>Records<span>.</span></h1>
           <p class="hero-text">A Grade 12 Java project that used a plain text file to keep track of patient records. Try the original menu and follow each operation from the terminal to the file.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#demo">Try the demo</a>
+            <a class="button primary" href="#demo">Open the Code Breakdown</a>
             <a class="button outline" href="https://github.com/RipLiquid/ORGANized-Records/tree/7e0f15df">View original Java</a>
           </div>
         </div>
@@ -43,7 +43,7 @@
             <div class="art-row art-highlight"><span>02</span><b>0000001002</b><i>Faizan Syed</i><em>37</em></div>
             <div class="art-row"><span>03</span><b>0000001003</b><i>Jerry Yan</i><em>45</em></div>
           </div>
-          <div class="art-result"><span class="art-check">✓</span><div><small>DEMO RECORD FOUND</small><strong>Faizan Syed</strong></div></div>
+          <div class="art-result"><span class="art-check">✓</span><div><small>SAMPLE RECORD FOUND</small><strong>Faizan Syed</strong></div></div>
         </div>
       </div>
     </section>
@@ -51,10 +51,10 @@
     <section class="demo-section" id="demo" aria-labelledby="demo-heading">
       <div class="shell">
         <div class="section-header">
-          <div><p class="eyebrow"><span></span> INTERACTIVE WALKTHROUGH</p><h2 id="demo-heading">Inside the program</h2></div>
+          <div><h2 id="demo-heading">Code Breakdown</h2></div>
           <p>Choose a menu action, then inspect how it changes the file, the linked list, or the undo stack.</p>
         </div>
-        <noscript><p>Enable JavaScript to use the demo. The curriculum map and Java links are still available below.</p></noscript>
+        <noscript><p>Enable JavaScript to trace the program. The curriculum map and Java links are available below.</p></noscript>
         <div class="workbench">
           <section class="console panel" aria-labelledby="terminal-title">
             <div class="panel-header">
@@ -75,9 +75,9 @@
               </div>
               <div class="operation" id="operation">
                 <h4 id="action-title" tabindex="-1">View Patient</h4>
-                <p id="action-description">Follow the search one patient at a time until the demo health card number matches.</p>
+                <p id="action-description">Follow the search one patient at a time until the sample health card number matches.</p>
                 <div class="pickers">
-                  <label id="patient-field"><span id="patient-label">Demo health card number</span><select id="patient-select" disabled><option>Jerry Yan · 0000001003</option></select></label>
+                  <label id="patient-field"><span id="patient-label">Sample health card number</span><select id="patient-select" disabled><option>Jerry Yan · 0000001003</option></select></label>
                   <label id="note-field" hidden>Sample medical note<select id="note-select"></select></label>
                 </div>
                 <div class="action-buttons">
@@ -86,7 +86,7 @@
                   <button class="button secondary" type="button" id="finish-search" hidden>Run to result</button>
                 </div>
                 <div class="result" id="result">
-                  <span aria-hidden="true">›</span><p id="terminal-status" role="status">Ready. Choose a demo patient to trace the search.</p>
+                  <span aria-hidden="true">›</span><p id="terminal-status" role="status">Ready. Choose a sample patient to trace the search.</p>
                 </div>
                 <div id="patient-summary" hidden></div>
               </div>
@@ -97,7 +97,7 @@
             <div class="panel-header">
               <span class="inspector-icon" aria-hidden="true">▤</span>
               <h3 id="inspector-title">Data inspector</h3>
-              <button type="button" class="reset-button" id="reset-demo" disabled>Reset demo</button>
+              <button type="button" class="reset-button" id="reset-demo" disabled>Reset records</button>
             </div>
             <section class="process" id="process" aria-labelledby="process-heading">
               <div class="process-header">
@@ -175,7 +175,7 @@
           <div><p class="eyebrow"><span></span> GRADE 12 COMPUTER SCIENCE</p><h2 id="course-heading">The ICS4U map</h2></div>
           <a class="button outline" href="https://www.edu.gov.on.ca/eng/curriculum/secondary/computer10to12_2008.pdf#page=57">Open Ontario’s ICS4U curriculum</a>
         </div>
-        <p class="course-intro">Explore the expectations this project illustrates. Each topic points to a demo action, a Java class, or a test from the project.</p>
+        <p class="course-intro">Explore the expectations this project illustrates. Each topic points to a terminal action, a Java class, or a test from the project.</p>
         <div class="curriculum">
           <article class="course-row">
             <span class="course-code">A3.1</span>
