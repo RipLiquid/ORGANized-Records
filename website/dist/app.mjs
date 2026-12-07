@@ -1,6 +1,6 @@
-import { DemoRecords, compareNext, missingId, sampleNotes, startTrace, toRow } from "./records.mjs?v=demo-roster";
+import { DemoRecords, compareNext, missingId, sampleNotes, startTrace, toRow } from "./records.mjs?v=public-roster";
 
-const storageKey = "organized-records:patients.txt:v2";
+const storageKey = "organized-records:patients.txt:v3";
 const sourceRoot = "https://github.com/RipLiquid/ORGANized-Records/blob/7e0f15df/";
 const $ = (id) => document.getElementById(id);
 

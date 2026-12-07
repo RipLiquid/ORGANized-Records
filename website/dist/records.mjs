@@ -1,15 +1,15 @@
 export const catalogue = [
-  { id: "0000001001", name: "Maya Chen", age: 29, contact: "4165550101" },
-  { id: "0000001002", name: "Noah Patel", age: 37, contact: "4165550102" },
-  { id: "0000001003", name: "Iris Okafor", age: 45, contact: "4165550103" },
-  { id: "0000001004", name: "Alex Rivera", age: 32, contact: "4165550104" },
-  { id: "0000001005", name: "Samira Bell", age: 41, contact: "4165550105" },
-  { id: "0000001006", name: "Charlie Nguyen", age: 26, contact: "4165550106" },
-  { id: "0000001007", name: "Leila Brooks", age: 35, contact: "4165550107" },
-  { id: "0000001008", name: "Theo Santos", age: 48, contact: "4165550108" },
-  { id: "0000001009", name: "Rowan Blake", age: 30, contact: "4165550109" },
-  { id: "0000001010", name: "Zara Ellis", age: 39, contact: "4165550110" },
-  { id: "0000001011", name: "Evan Mercer", age: 27, contact: "4165550111" },
+  { id: "0000001001", name: "Shayan Saeed", age: 29, contact: "4165550101" },
+  { id: "0000001002", name: "Faizan Syed", age: 37, contact: "4165550102" },
+  { id: "0000001003", name: "Jerry Yan", age: 45, contact: "4165550103" },
+  { id: "0000001004", name: "Bhuvan Gajula", age: 32, contact: "4165550104" },
+  { id: "0000001005", name: "Carl Palad", age: 41, contact: "4165550105" },
+  { id: "0000001006", name: "Philip Habib", age: 26, contact: "4165550106" },
+  { id: "0000001007", name: "Maria Alampay", age: 35, contact: "4165550107" },
+  { id: "0000001008", name: "Clarenz Ferrer", age: 48, contact: "4165550108" },
+  { id: "0000001009", name: "Ansh Jindal", age: 30, contact: "4165550109" },
+  { id: "0000001010", name: "Faizan Chaudhary", age: 39, contact: "4165550110" },
+  { id: "0000001011", name: "Tarkan Zarrouk", age: 27, contact: "4165550111" },
 ];
 
 const additionalPatients = [
