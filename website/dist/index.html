@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
   <title>ORGANized Records | Java Code Breakdown</title>
-  <link rel="stylesheet" href="./styles.css?v=demo-roster">
-  <script type="module" src="./app.mjs?v=code-breakdown"></script>
+  <link rel="stylesheet" href="./styles.css?v=process-efficiency">
+  <script type="module" src="./app.mjs?v=process-efficiency"></script>
 </head>
 <body>
   <a class="skip" href="#demo">Skip to the code breakdown</a>
@@ -112,20 +112,37 @@
                   <ol class="process-steps" role="list">
                     <li>
                       <div class="process-node process-trunk" id="process-manager">
-                        <code>RecordManager</code><span id="process-work">Compare IDs in the linked list</span>
+                        <div class="process-node-heading"><code>RecordManager</code><code class="process-cost" id="process-manager-cost" hidden>O(1)</code></div>
+                        <span id="process-work">Compare IDs in the linked list</span>
                       </div>
                       <ul class="process-branches" role="list">
                         <li class="process-node" id="process-branch-one">
                           <code>Match</code><span>Return the patient</span>
                         </li>
                         <li class="process-node" id="process-branch-two">
-                          <code>No match</code><span>Reach the end of the list</span>
+                          <div class="process-node-heading"><code>No match</code><code class="process-cost" id="process-file-cost" hidden>O(n)</code></div>
+                          <span>Reach the end of the list</span>
                         </li>
                       </ul>
                     </li>
                   </ol>
                 </li>
               </ol>
+              <div class="process-efficiency" id="search-efficiency">
+                <h5>Search efficiency</h5>
+                <dl class="efficiency-cases">
+                  <div><dt>Best case <code>O(1)</code></dt><dd>The first record matches.</dd></div>
+                  <div><dt>Worst case <code>O(n)</code></dt><dd>The last record matches or there’s no match.</dd></div>
+                </dl>
+                <details>
+                  <summary>Why O(n)?</summary>
+                  <p>Big O describes how the work grows as the list gets bigger. If a search misses, 11 records take 11 comparisons and 22 records take 22. The counter above shows how many records this search actually checked.</p>
+                </details>
+              </div>
+              <div class="process-efficiency" id="undo-efficiency" hidden>
+                <h5>Undo efficiency</h5>
+                <p>Popping one item from the stack takes constant time. Rewriting the file writes one line per patient, so with a fixed record size the work grows with the number of records.</p>
+              </div>
             </section>
             <div class="tab-bar" role="tablist" aria-label="Data views">
               <button type="button" role="tab" id="tab-file" aria-controls="data-file" aria-selected="true" data-view="file">patients.txt</button>
