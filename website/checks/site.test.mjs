@@ -17,8 +17,8 @@ test("append and restart preserve the byte order and the new patient", () => {
 test("the full demo roster fits in the simulated file even with all preset notes", () => {
   const demo = new DemoRecords();
   assert.deepEqual(demo.patients.map(({ name }) => name), [
-    "Maya Chen", "Noah Patel", "Iris Okafor", "Alex Rivera", "Samira Bell",
-    "Charlie Nguyen", "Leila Brooks", "Theo Santos", "Rowan Blake", "Zara Ellis", "Evan Mercer",
+    "Shayan Saeed", "Faizan Syed", "Jerry Yan", "Bhuvan Gajula", "Carl Palad",
+    "Philip Habib", "Maria Alampay", "Clarenz Ferrer", "Ansh Jindal", "Faizan Chaudhary", "Tarkan Zarrouk",
   ]);
   assert.equal(demo.available.length, 3);
   for (const { id } of demo.available) demo.add(id);
@@ -58,8 +58,8 @@ test("a sequence of deletes undoes in reverse order and restores each index", ()
   demo.delete("0000001002");
   demo.delete("0000001001");
   assert.equal(demo.available.some(({ id }) => id === "0000001001"), false);
-  assert.equal(demo.undo().name, "Maya Chen");
-  assert.equal(demo.undo().name, "Noah Patel");
+  assert.equal(demo.undo().name, "Shayan Saeed");
+  assert.equal(demo.undo().name, "Faizan Syed");
   assert.equal(demo.file, original);
   assert.equal(demo.undo(), null);
   demo.delete("0000001003");
@@ -95,7 +95,7 @@ test("invalid stored data falls back to the bundled fictional records", () => {
     undefined,
     JSON.stringify({ patients: [] }),
     "x".repeat(2049),
-    first.replace("Maya Chen", "Unrecognized Name"),
+    first.replace("Shayan Saeed", "Unrecognized Name"),
     `${first}\n${first}`,
     `${first}|2025-12-12,invalid`,
     `${first}|2025-06-10,Um91dGluZSBjaGVja3Vw|2025-06-10,Um91dGluZSBjaGVja3Vw`,

@@ -12,7 +12,7 @@ From the repository root, serve the static site with Python 3.
 python -m http.server 8000 --bind 127.0.0.1 --directory website/dist
 ```
 
-Open [the local demo](http://127.0.0.1:8000). It uses fictional records and saves demo changes in the current browser tab.
+Open [the local demo](http://127.0.0.1:8000). IDs, ages, contact details, and notes are made up for the simulation. Changes are saved in the current browser tab.
 
 Run the website's checks with Node.js.
 
