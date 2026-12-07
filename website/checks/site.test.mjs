@@ -121,6 +121,8 @@ test("static assets enforce a restrictive CSP and keep site execution self-conta
   assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\s*\(|new Function|\bfetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|document\.cookie/u);
   assert.doesNotMatch(css, /@import|url\(["']?https?:/iu);
   const links = [...html.matchAll(/href="(https:\/\/[^"]+)"/gu)].map((match) => new URL(match[1]));
-  assert.ok(links.some((url) => url.hostname === "www.edu.gov.on.ca" && url.hash === "#page=56"));
+  const curriculumLinks = links.filter((url) => url.hostname === "www.edu.gov.on.ca");
+  assert.ok(curriculumLinks.length > 0);
+  assert.ok(curriculumLinks.every((url) => url.hash === "#page=57"));
   assert.ok(links.every((url) => ["www.edu.gov.on.ca", "github.com"].includes(url.hostname)));
 });
