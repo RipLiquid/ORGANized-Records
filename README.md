@@ -2,6 +2,23 @@
 
 ORGANized Records is a Java command-line patient record simulation built for the ICS4U1 Computer Science CPT. It uses Java collections and a local text file to manage records between sessions.
 
+## Interactive website
+
+The browser walkthrough follows the early Java menu. Use it to trace a linear search, see changes to `patients.txt`, and follow a deletion through the undo stack. An interactive process tree shows which part of the program runs, and the ICS4U map connects the demo to Ontario's course expectations.
+
+From the repository root, serve the static site with Python 3.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory website/dist
+```
+
+Open [the local demo](http://127.0.0.1:8000). It uses fictional records and saves demo changes in the current browser tab.
+
+Run the website's checks with Node.js.
+
+```sh
+node --test website/checks/site.test.mjs
+```
 
 ## Features
 

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daniyal Tauseef’s walkthrough of the 2025 Grade 12 Java code by David Abraham and Daniyal Tauseef. See how it reads, searches, and writes a text file.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+  <title>ORGANized Records | Grade 12 Java walkthrough</title>
+  <link rel="stylesheet" href="./styles.css?v=demo-roster">
+  <script type="module" src="./app.mjs?v=demo-roster"></script>
+</head>
+<body>
+  <a class="skip" href="#demo">Skip to the demo</a>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">▤</span><span>ORGANized Records</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#demo">Demo</a>
+        <a href="#course">ICS4U map</a>
+        <a class="header-curriculum" href="https://www.edu.gov.on.ca/eng/curriculum/secondary/computer10to12_2008.pdf#page=56">Ontario curriculum</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> ICS4U1 FINAL PROJECT <b>·</b> JUNE 2025</p>
+          <h1>ORGANized<br>Records<span>.</span></h1>
+          <p class="hero-text">A Grade 12 Java project that used a plain text file to keep track of patient records. Try the original menu and follow each operation from the terminal to the file.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#demo">Try the demo</a>
+            <a class="button outline" href="https://github.com/RipLiquid/ORGANized-Records/tree/7e0f15df">View original Java</a>
+          </div>
+        </div>
+        <div class="hero-figure" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="art-file">
+            <div class="art-file-head"><span class="art-file-icon">▤</span><span>patients.txt</span><span class="art-ext">TXT</span></div>
+            <div class="art-row"><span>01</span><b>0000001001</b><i>Maya Chen</i><em>29</em></div>
+            <div class="art-row art-highlight"><span>02</span><b>0000001002</b><i>Noah Patel</i><em>37</em></div>
+            <div class="art-row"><span>03</span><b>0000001003</b><i>Iris Okafor</i><em>45</em></div>
+          </div>
+          <div class="art-result"><span class="art-check">✓</span><div><small>DEMO RECORD FOUND</small><strong>Noah Patel</strong></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="demo" aria-labelledby="demo-heading">
+      <div class="shell">
+        <div class="section-header">
+          <div><p class="eyebrow"><span></span> INTERACTIVE WALKTHROUGH</p><h2 id="demo-heading">Inside the program</h2></div>
+          <p>Choose a menu action, then inspect how it changes the file, the linked list, or the undo stack.</p>
+        </div>
+        <noscript><p>Enable JavaScript to use the demo. The curriculum map and Java links are still available below.</p></noscript>
+        <div class="workbench">
+          <section class="console panel" aria-labelledby="terminal-title">
+            <div class="panel-header">
+              <span class="terminal-icon" aria-hidden="true">&gt;_</span>
+              <h3 id="terminal-title">Java terminal</h3>
+              <span class="panel-tag">BROWSER SIMULATION</span>
+            </div>
+            <div class="terminal-body">
+              <p class="terminal-prompt"><span>$</span> java records.Main</p>
+              <p class="menu-title">--- ORGANized Records ---</p>
+              <div class="menu" id="terminal-menu" role="group" aria-label="Original Java menu">
+                <button type="button" class="menu-item" data-operation="add" aria-pressed="false"><span>1</span> Add Patient</button>
+                <button type="button" class="menu-item" data-operation="find" aria-pressed="true"><span>2</span> View Patient</button>
+                <button type="button" class="menu-item" data-operation="delete" aria-pressed="false"><span>3</span> Delete Patient</button>
+                <button type="button" class="menu-item" data-operation="undo" aria-pressed="false"><span>4</span> Undo Delete</button>
+                <button type="button" class="menu-item" data-operation="note" aria-pressed="false"><span>5</span> Add Medical Note</button>
+                <button type="button" class="menu-item" data-operation="exit" aria-pressed="false"><span>6</span> Exit</button>
+              </div>
+              <div class="operation" id="operation">
+                <h4 id="action-title" tabindex="-1">View Patient</h4>
+                <p id="action-description">Follow the search one patient at a time until the demo health card number matches.</p>
+                <div class="pickers">
+                  <label id="patient-field"><span id="patient-label">Demo health card number</span><select id="patient-select" disabled><option>Iris Okafor · 0000001003</option></select></label>
+                  <label id="note-field" hidden>Sample medical note<select id="note-select"></select></label>
+                </div>
+                <div class="action-buttons">
+                  <button class="button primary" type="button" id="run-action" disabled>Start search</button>
+                  <button class="button secondary" type="button" id="step-search" hidden>Next comparison</button>
+                  <button class="button secondary" type="button" id="finish-search" hidden>Run to result</button>
+                </div>
+                <div class="result" id="result">
+                  <span aria-hidden="true">›</span><p id="terminal-status" role="status">Ready. Choose a demo patient to trace the search.</p>
+                </div>
+                <div id="patient-summary" hidden></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="inspector panel" aria-labelledby="inspector-title">
+            <div class="panel-header">
+              <span class="inspector-icon" aria-hidden="true">▤</span>
+              <h3 id="inspector-title">Data inspector</h3>
+              <button type="button" class="reset-button" id="reset-demo" disabled>Reset demo</button>
+            </div>
+            <section class="process" id="process" aria-labelledby="process-heading">
+              <div class="process-header">
+                <h4 id="process-heading">Process tree</h4>
+                <span id="process-status">Ready to search</span>
+              </div>
+              <ol class="process-tree" role="list">
+                <li>
+                  <div class="process-node process-trunk" id="process-menu">
+                    <code id="process-entry">MainMenu</code><span id="process-action">View Patient</span>
+                  </div>
+                  <ol class="process-steps" role="list">
+                    <li>
+                      <div class="process-node process-trunk" id="process-manager">
+                        <code>RecordManager</code><span id="process-work">Compare IDs in the linked list</span>
+                      </div>
+                      <ul class="process-branches" role="list">
+                        <li class="process-node" id="process-branch-one">
+                          <code>Match</code><span>Return the patient</span>
+                        </li>
+                        <li class="process-node" id="process-branch-two">
+                          <code>No match</code><span>Reach the end of the list</span>
+                        </li>
+                      </ul>
+                    </li>
+                  </ol>
+                </li>
+              </ol>
+            </section>
+            <div class="tab-bar" role="tablist" aria-label="Data views">
+              <button type="button" role="tab" id="tab-file" aria-controls="data-file" aria-selected="true" data-view="file">patients.txt</button>
+              <button type="button" role="tab" id="tab-list" aria-controls="data-list" aria-selected="false" tabindex="-1" data-view="list">Linked list</button>
+              <button type="button" role="tab" id="tab-stack" aria-controls="data-stack" aria-selected="false" tabindex="-1" data-view="stack">Undo stack</button>
+            </div>
+            <div class="inspector-body">
+              <div role="tabpanel" tabindex="0" id="data-file" aria-labelledby="tab-file">
+                <div class="data-heading"><h4>patients.txt</h4><span id="file-count"></span></div>
+                <p class="data-description">A pipe separates each field. The file holds one patient per line.</p>
+                <div class="file-view" id="file-lines" role="group" tabindex="0" aria-label="Text file contents"></div>
+                <p class="file-key" id="file-key">health card number <b>|</b> name <b>|</b> age <b>|</b> contact</p>
+              </div>
+              <div role="tabpanel" tabindex="0" id="data-list" aria-labelledby="tab-list" hidden>
+                <div class="data-heading"><h4>LinkedList&lt;Patient&gt;</h4><span id="comparison-count">0 comparisons</span></div>
+                <p class="data-description">The search compares each node’s health card number in order and stops at the first match.</p>
+                <ol class="list-view" id="list-rows" role="list" tabindex="0" aria-label="Patients in the linked list"></ol>
+              </div>
+              <div role="tabpanel" tabindex="0" id="data-stack" aria-labelledby="tab-stack" hidden>
+                <div class="data-heading"><h4>Stack&lt;DeletedPatient&gt;</h4><span id="stack-count">0 entries</span></div>
+                <p class="data-description">Each entry remembers the patient and their position. Undo restores the most recent deletion first.</p>
+                <ol class="list-view" id="stack-rows" role="list" tabindex="0" aria-label="Patients on the undo stack"></ol>
+              </div>
+              <details class="java-details" id="java-details">
+                <summary><span aria-hidden="true">&lt;/&gt;</span> Show the Java</summary>
+                <div class="java-snippet">
+                  <p id="java-description">The loop returns the first patient whose health card number matches.</p>
+                  <pre tabindex="0"><code id="java-code"></code></pre>
+                  <a id="java-source" href="https://github.com/RipLiquid/ORGANized-Records/blob/7e0f15df/RecordManager.java">Read this method on GitHub</a>
+                </div>
+              </details>
+            </div>
+            <p class="simulation-note">Simulation only. IDs, ages, contact details, and notes are made up. The file lives in this browser tab.</p>
+          </section>
+        </div>
+        <div class="guided" aria-label="Guided exercises">
+          <button type="button" data-guide="add"><strong>From form to file</strong><span>Add a patient and see the new line.</span></button>
+          <button type="button" data-guide="find"><strong>Count the comparisons</strong><span>Compare an early match with a miss.</span></button>
+          <button type="button" data-guide="delete"><strong>Try the undo stack</strong><span>Delete a row, then restore it.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="course-section" id="course" aria-labelledby="course-heading">
+      <div class="shell">
+        <div class="section-header">
+          <div><p class="eyebrow"><span></span> GRADE 12 COMPUTER SCIENCE</p><h2 id="course-heading">The ICS4U map</h2></div>
+          <a class="button outline" href="https://www.edu.gov.on.ca/eng/curriculum/secondary/computer10to12_2008.pdf#page=56">Open Ontario’s ICS4U curriculum</a>
+        </div>
+        <p class="course-intro">Explore the expectations this project illustrates. Each topic points to a demo action, a Java class, or a test from the project.</p>
+        <div class="curriculum">
+          <article class="course-row">
+            <span class="course-code">A3.1</span>
+            <div><h3>Read and write a file</h3><p>Startup reads one line at a time and splits it into fields. Adding a patient appends a line. Deleting or restoring one rewrites the file.</p></div>
+            <a href="#demo" data-guide="add">Try Add Patient</a>
+          </article>
+          <article class="course-row">
+            <span class="course-code">A3.2</span>
+            <div><h3>Trace a linear search</h3><p>Watch the program check every node until it finds a match. This illustrates the linear-search part of the expectation using a linked list.</p></div>
+            <a href="#demo" data-guide="find">Trace a search</a>
+          </article>
+          <article class="course-row">
+            <span class="course-code">A2.1 · C1.2</span>
+            <div><h3>Give each class a job</h3><p><code>MainMenu</code> handles prompts, <code>RecordManager</code> handles storage, and <code>Patient</code> keeps its fields and medical notes together.</p></div>
+            <a href="#class-map">See the class map</a>
+          </article>
+          <article class="course-row">
+            <span class="course-code">A4.2</span>
+            <div><h3>Check behavior with a test</h3><p>A JUnit test from the early source adds a medical note and checks the number of notes on the patient. Try the behavior yourself before reading the assertion.</p></div>
+            <a href="#test-example">See the JUnit example</a>
+          </article>
+        </div>
+        <div class="course-examples">
+          <article class="example" id="class-map">
+            <h3>How the classes fit together</h3>
+            <ol class="class-flow" aria-label="Order of responsibility">
+              <li><code>MainMenu</code><span>Reads a choice</span></li>
+              <li><code>RecordManager</code><span>Finds the record</span></li>
+              <li><code>Patient</code><span>Holds medical notes</span></li>
+            </ol>
+            <a href="https://github.com/RipLiquid/ORGANized-Records/blob/7e0f15df/Patient.java">Read Patient.java</a>
+          </article>
+          <article class="example" id="test-example">
+            <h3>What should the test see?</h3>
+            <p>Start with a patient who has zero notes. Add one. What should <code>getNotes().size()</code> return?</p>
+            <details><summary>Reveal the assertion</summary><pre><code>assertEquals(1, p.getNotes().size());</code></pre></details>
+            <div class="example-links">
+              <a href="#demo" data-guide="note">Try Add Medical Note</a>
+              <a href="https://github.com/RipLiquid/ORGANized-Records/blob/7e0f15df/PatientTest.java">Read PatientTest.java</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">▤</span><span>ORGANized Records</span></a>
+        <p>Website by Daniyal Tauseef</p>
+        <p>Original Java code by David Abraham and Daniyal Tauseef · June 2025</p>
+      </div>
+      <nav aria-label="Project resources">
+        <a href="https://github.com/RipLiquid/ORGANized-Records/blob/main/Final%20Computer%20Science%20CPT%202025%20_ORGANized%20Records_.pdf">CPT proposal (PDF)</a>
+        <a href="https://github.com/RipLiquid/ORGANized-Records">GitHub repository</a>
+        <a href="https://www.edu.gov.on.ca/eng/curriculum/secondary/computer10to12_2008.pdf#page=56">Ontario curriculum</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
