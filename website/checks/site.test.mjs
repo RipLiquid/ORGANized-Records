@@ -18,7 +18,7 @@ test("the full demo roster fits in the simulated file even with all preset notes
   const demo = new DemoRecords();
   assert.deepEqual(demo.patients.map(({ name }) => name), [
     "Shayan Saeed", "Faizan Syed", "Jerry Yan", "Bhuvan Gajula", "Carl Palad",
-    "Philip Habib", "Maria Alampay", "Clarenz Ferrer", "Ansh Jindal", "Faizan Chaudhary", "Tarkan Zarrouk",
+    "Philip Habib", "Maria Alampay", "Clarenz Ferrer", "Ansh Jindal", "Tarkan Zarrouk",
   ]);
   assert.equal(demo.available.length, 3);
   for (const { id } of demo.available) demo.add(id);
@@ -27,6 +27,18 @@ test("the full demo roster fits in the simulated file even with all preset notes
     demo.addNote(id, 1);
   }
   assert.deepEqual(readFile(demo.file), demo.patients);
+});
+
+test("an older file drops the retired sample and retains other records and notes", () => {
+  const demo = new DemoRecords();
+  demo.add("0000001012");
+  demo.addNote("0000001012", 0);
+  const remainingRows = demo.file.split("\n").slice(-2);
+  const savedFile = [...remainingRows, "0000001010|Retired sample|99|0000000000"].join("\n");
+  const restored = new DemoRecords(savedFile);
+  assert.equal(restored.file, remainingRows.join("\n"));
+  assert.equal(restored.patients.at(-1).notes.length, 1);
+  assert.equal(restored.add("0000001010"), null);
 });
 
 test("linear trace stops at the first match or at the end of the list", () => {
