@@ -8,7 +8,6 @@ export const catalogue = [
   { id: "0000001007", name: "Maria Alampay", age: 35, contact: "4165550107" },
   { id: "0000001008", name: "Clarenz Ferrer", age: 48, contact: "4165550108" },
   { id: "0000001009", name: "Ansh Jindal", age: 30, contact: "4165550109" },
-  { id: "0000001010", name: "Faizan Chaudhary", age: 39, contact: "4165550110" },
   { id: "0000001011", name: "Tarkan Zarrouk", age: 27, contact: "4165550111" },
 ];
 
@@ -43,7 +42,8 @@ export function readFile(file) {
   if (typeof file !== "string" || file.length > 2048) return null;
   if (file === "") return [];
 
-  const lines = file.split("\n");
+  // Drop the retired sample from files saved in an older browser session.
+  const lines = file.split("\n").filter((line) => !line.startsWith("0000001010|"));
   if (lines.length > allPatients.length) return null;
 
   const patients = [];
@@ -67,11 +67,8 @@ export class DemoRecords {
   }
 
   restart() {
-    this.patients = readFile(this.file);
-    if (this.patients === null) {
-      this.file = startingFile;
-      this.patients = readFile(startingFile);
-    }
+    this.patients = readFile(this.file) ?? readFile(startingFile);
+    this.save();
     this.deleted = [];
   }
 
