@@ -153,6 +153,55 @@ function setProcessState(node, state) {
   else node.removeAttribute("aria-current");
 }
 
+function renderEfficiency(route, phase) {
+  const searching = route === "find";
+  const undo = route === "undo";
+  $("efficiency").hidden = !searching && !undo;
+  $("efficiency-count").hidden = !searching;
+  $("search-efficiency").hidden = !searching;
+  $("undo-efficiency").hidden = !undo;
+  if (undo) {
+    $("undo-file-efficiency").textContent = phase === "complete"
+      ? `Rewrote ${plural(demo.patients.length, "line")}, one per patient.`
+      : "Write one line per patient. With a fixed record size, the work grows with the number of records.";
+  }
+  if (!searching) return;
+
+  const total = demo.patients.length;
+  const checked = trace?.checked.length ?? 0;
+  $("efficiency-count").textContent = `${checked} of ${total} checked`;
+  $("search-steps-empty").hidden = total > 0;
+  $("search-steps").replaceChildren(...demo.patients.map((patient, index) => {
+    const step = element("li", String(index + 1));
+    let state = "unvisited";
+    if (patient.id === trace?.match?.id) state = "match";
+    else if (index < checked) state = "checked";
+    else if (trace && !trace.done && index === checked) {
+      state = "next";
+      step.setAttribute("aria-current", "step");
+    }
+    step.dataset.state = state;
+    const label = `Record ${index + 1} · ${patient.name} · ${state}`;
+    step.title = label;
+    step.setAttribute("aria-label", label);
+    return step;
+  }));
+
+  const comparisons = {
+    current: checked,
+    best: total ? 1 : null,
+    average: total ? (total + 1) / 2 : null,
+    worst: total,
+  };
+  for (const [scenario, value] of Object.entries(comparisons)) {
+    const row = $(`comparison-${scenario}`);
+    const bar = row.querySelector("meter");
+    bar.max = Math.max(total, 1);
+    bar.value = value ?? 0;
+    row.querySelector(".comparison-value").textContent = value ?? "—";
+  }
+}
+
 function renderProcess({
   phase = "ready",
   route = operation,
@@ -168,10 +217,7 @@ function renderProcess({
   $("process-work").textContent = work ?? path.work;
   setProcessState($("process-menu"), phase === "ready" ? "active" : "complete");
   setProcessState($("process-manager"), phase === "ready" ? "idle" : phase === "running" ? "active" : "complete");
-  $("search-efficiency").hidden = route !== "find";
-  $("undo-efficiency").hidden = route !== "undo";
-  $("process-manager-cost").hidden = route !== "undo";
-  $("process-file-cost").hidden = route !== "undo";
+  renderEfficiency(route, phase);
 
   const nodes = [$("process-branch-one"), $("process-branch-two")];
   path.branches.forEach(([label, description], index) => {
