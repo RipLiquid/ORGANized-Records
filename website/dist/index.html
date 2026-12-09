@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
   <title>ORGANized Records | Java Code Breakdown</title>
-  <link rel="stylesheet" href="./styles.css?v=process-efficiency">
-  <script type="module" src="./app.mjs?v=roster-update"></script>
+  <link rel="stylesheet" href="./styles.css?v=efficiency-card">
+  <script type="module" src="./app.mjs?v=efficiency-card"></script>
 </head>
 <body>
   <a class="skip" href="#demo">Skip to the code breakdown</a>
@@ -56,42 +56,85 @@
         </div>
         <noscript><p>Enable JavaScript to trace the program. The curriculum map and Java links are available below.</p></noscript>
         <div class="workbench">
-          <section class="console panel" aria-labelledby="terminal-title">
-            <div class="panel-header">
-              <span class="terminal-icon" aria-hidden="true">&gt;_</span>
-              <h3 id="terminal-title">Java terminal</h3>
-              <span class="panel-tag">BROWSER SIMULATION</span>
-            </div>
-            <div class="terminal-body">
-              <p class="terminal-prompt"><span>$</span> java records.Main</p>
-              <p class="menu-title">--- ORGANized Records ---</p>
-              <div class="menu" id="terminal-menu" role="group" aria-label="Original Java menu">
-                <button type="button" class="menu-item" data-operation="add" aria-pressed="false"><span>1</span> Add Patient</button>
-                <button type="button" class="menu-item" data-operation="find" aria-pressed="true"><span>2</span> View Patient</button>
-                <button type="button" class="menu-item" data-operation="delete" aria-pressed="false"><span>3</span> Delete Patient</button>
-                <button type="button" class="menu-item" data-operation="undo" aria-pressed="false"><span>4</span> Undo Delete</button>
-                <button type="button" class="menu-item" data-operation="note" aria-pressed="false"><span>5</span> Add Medical Note</button>
-                <button type="button" class="menu-item" data-operation="exit" aria-pressed="false"><span>6</span> Exit</button>
+          <div class="workbench-primary">
+            <section class="console panel" aria-labelledby="terminal-title">
+              <div class="panel-header">
+                <span class="terminal-icon" aria-hidden="true">&gt;_</span>
+                <h3 id="terminal-title">Java terminal</h3>
+                <span class="panel-tag">BROWSER SIMULATION</span>
               </div>
-              <div class="operation" id="operation">
-                <h4 id="action-title" tabindex="-1">View Patient</h4>
-                <p id="action-description">Follow the search one patient at a time until the sample health card number matches.</p>
-                <div class="pickers">
-                  <label id="patient-field"><span id="patient-label">Sample health card number</span><select id="patient-select" disabled><option>Jerry Yan · 0000001003</option></select></label>
-                  <label id="note-field" hidden>Sample medical note<select id="note-select"></select></label>
+              <div class="terminal-body">
+                <p class="terminal-prompt"><span>$</span> java records.Main</p>
+                <p class="menu-title">--- ORGANized Records ---</p>
+                <div class="menu" id="terminal-menu" role="group" aria-label="Original Java menu">
+                  <button type="button" class="menu-item" data-operation="add" aria-pressed="false"><span>1</span> Add Patient</button>
+                  <button type="button" class="menu-item" data-operation="find" aria-pressed="true"><span>2</span> View Patient</button>
+                  <button type="button" class="menu-item" data-operation="delete" aria-pressed="false"><span>3</span> Delete Patient</button>
+                  <button type="button" class="menu-item" data-operation="undo" aria-pressed="false"><span>4</span> Undo Delete</button>
+                  <button type="button" class="menu-item" data-operation="note" aria-pressed="false"><span>5</span> Add Medical Note</button>
+                  <button type="button" class="menu-item" data-operation="exit" aria-pressed="false"><span>6</span> Exit</button>
                 </div>
-                <div class="action-buttons">
-                  <button class="button primary" type="button" id="run-action" disabled>Start search</button>
-                  <button class="button secondary" type="button" id="step-search" hidden>Next comparison</button>
-                  <button class="button secondary" type="button" id="finish-search" hidden>Run to result</button>
+                <div class="operation" id="operation">
+                  <h4 id="action-title" tabindex="-1">View Patient</h4>
+                  <p id="action-description">Follow the search one patient at a time until the sample health card number matches.</p>
+                  <div class="pickers">
+                    <label id="patient-field"><span id="patient-label">Sample health card number</span><select id="patient-select" disabled><option>Jerry Yan · 0000001003</option></select></label>
+                    <label id="note-field" hidden>Sample medical note<select id="note-select"></select></label>
+                  </div>
+                  <div class="action-buttons">
+                    <button class="button primary" type="button" id="run-action" disabled>Start search</button>
+                    <button class="button secondary" type="button" id="step-search" hidden>Next comparison</button>
+                    <button class="button secondary" type="button" id="finish-search" hidden>Run to result</button>
+                  </div>
+                  <div class="result" id="result">
+                    <span aria-hidden="true">›</span><p id="terminal-status" role="status">Ready. Choose a sample patient to trace the search.</p>
+                  </div>
+                  <div id="patient-summary" hidden></div>
                 </div>
-                <div class="result" id="result">
-                  <span aria-hidden="true">›</span><p id="terminal-status" role="status">Ready. Choose a sample patient to trace the search.</p>
-                </div>
-                <div id="patient-summary" hidden></div>
               </div>
-            </div>
-          </section>
+            </section>
+
+            <section class="panel" id="efficiency" aria-labelledby="efficiency-title" hidden>
+              <div class="panel-header">
+                <h3 id="efficiency-title">Efficiency</h3>
+                <span class="efficiency-count" id="efficiency-count"></span>
+              </div>
+              <div class="efficiency-body" id="search-efficiency">
+                <h4>Search order</h4>
+                <ol class="search-steps" id="search-steps" role="list" aria-label="Records in comparison order"></ol>
+                <p class="efficiency-empty" id="search-steps-empty" hidden>The list is empty.</p>
+                <h4>Comparisons at this list size</h4>
+                <dl class="comparison-chart">
+                  <div class="comparison-row" id="comparison-current">
+                    <dt>This search</dt>
+                    <dd><meter min="0" max="1" value="0" aria-hidden="true"></meter><span class="comparison-value">0</span></dd>
+                  </div>
+                  <div class="comparison-row" id="comparison-best">
+                    <dt>First match <code>O(1)</code></dt>
+                    <dd><meter min="0" max="1" value="0" aria-hidden="true"></meter><span class="comparison-value">—</span></dd>
+                  </div>
+                  <div class="comparison-row" id="comparison-average">
+                    <dt>Average match <code>O(n)</code></dt>
+                    <dd><meter min="0" max="1" value="0" aria-hidden="true"></meter><span class="comparison-value">—</span></dd>
+                  </div>
+                  <div class="comparison-row" id="comparison-worst">
+                    <dt>Last or missing <code>O(n)</code></dt>
+                    <dd><meter min="0" max="1" value="0" aria-hidden="true"></meter><span class="comparison-value">0</span></dd>
+                  </div>
+                </dl>
+                <details>
+                  <summary>How do the counts grow?</summary>
+                  <p>With twice as many records, a missed search takes twice as many comparisons. A first-record match still takes one. The average assumes a match is equally likely at each position.</p>
+                </details>
+              </div>
+              <div class="efficiency-body" id="undo-efficiency" hidden>
+                <dl class="undo-costs">
+                  <div><dt>Pop the undo stack <code>O(1)</code></dt><dd>Remove the most recent deletion from the top.</dd></div>
+                  <div><dt>Rewrite the file <code>O(n)</code></dt><dd id="undo-file-efficiency">Write one line per patient. The work grows with the number of records of a fixed size.</dd></div>
+                </dl>
+              </div>
+            </section>
+          </div>
 
           <section class="inspector panel" aria-labelledby="inspector-title">
             <div class="panel-header">
@@ -112,37 +155,20 @@
                   <ol class="process-steps" role="list">
                     <li>
                       <div class="process-node process-trunk" id="process-manager">
-                        <div class="process-node-heading"><code>RecordManager</code><code class="process-cost" id="process-manager-cost" hidden>O(1)</code></div>
-                        <span id="process-work">Compare IDs in the linked list</span>
+                        <code>RecordManager</code><span id="process-work">Compare IDs in the linked list</span>
                       </div>
                       <ul class="process-branches" role="list">
                         <li class="process-node" id="process-branch-one">
                           <code>Match</code><span>Return the patient</span>
                         </li>
                         <li class="process-node" id="process-branch-two">
-                          <div class="process-node-heading"><code>No match</code><code class="process-cost" id="process-file-cost" hidden>O(n)</code></div>
-                          <span>Reach the end of the list</span>
+                          <code>No match</code><span>Reach the end of the list</span>
                         </li>
                       </ul>
                     </li>
                   </ol>
                 </li>
               </ol>
-              <div class="process-efficiency" id="search-efficiency">
-                <h5>Search efficiency</h5>
-                <dl class="efficiency-cases">
-                  <div><dt>Best case <code>O(1)</code></dt><dd>The first record matches.</dd></div>
-                  <div><dt>Worst case <code>O(n)</code></dt><dd>The last record matches or there’s no match.</dd></div>
-                </dl>
-                <details>
-                  <summary>Why O(n)?</summary>
-                  <p>Big O describes how the work grows as the list gets bigger. If a search misses, 10 records take 10 comparisons and 20 records take 20. The counter above shows how many records this search actually checked.</p>
-                </details>
-              </div>
-              <div class="process-efficiency" id="undo-efficiency" hidden>
-                <h5>Undo efficiency</h5>
-                <p>Popping one item from the stack takes constant time. Rewriting the file writes one line per patient, so with a fixed record size the work grows with the number of records.</p>
-              </div>
             </section>
             <div class="tab-bar" role="tablist" aria-label="Data views">
               <button type="button" role="tab" id="tab-file" aria-controls="data-file" aria-selected="true" data-view="file">patients.txt</button>
