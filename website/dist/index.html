@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
   <title>ORGANized Records | Java Code Breakdown</title>
-  <link rel="stylesheet" href="./styles.css?v=efficiency-card">
-  <script type="module" src="./app.mjs?v=efficiency-card"></script>
+  <link rel="stylesheet" href="./styles.css?v=search-lab">
+  <script type="module" src="./app.mjs?v=search-lab"></script>
 </head>
 <body>
   <a class="skip" href="#demo">Skip to the code breakdown</a>
@@ -17,6 +17,7 @@
       <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">▤</span><span>ORGANized Records</span></a>
       <nav aria-label="Main navigation">
         <a href="#demo">Code Breakdown</a>
+        <a href="#search-lab">Search Lab</a>
         <a href="#course">ICS4U map</a>
         <a class="header-curriculum" href="https://www.edu.gov.on.ca/eng/curriculum/secondary/computer10to12_2008.pdf#page=57">Ontario curriculum</a>
       </nav>
@@ -126,6 +127,7 @@
                   <summary>How do the counts grow?</summary>
                   <p>With twice as many records, a missed search takes twice as many comparisons. A first-record match still takes one. The average assumes a match is equally likely at each position.</p>
                 </details>
+              <a class="efficiency-lab-link" href="#search-lab">Compare with binary search</a>
               </div>
               <div class="efficiency-body" id="undo-efficiency" hidden>
                 <dl class="undo-costs">
@@ -208,6 +210,59 @@
           <button type="button" data-guide="add"><strong>From form to file</strong><span>Add a patient and see the new line.</span></button>
           <button type="button" data-guide="find"><strong>Count the comparisons</strong><span>Compare an early match with a miss.</span></button>
           <button type="button" data-guide="delete"><strong>Try the undo stack</strong><span>Delete a row, then restore it.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-section" id="search-lab" aria-labelledby="lab-heading">
+      <div class="shell">
+        <div class="section-header">
+          <div><h2 id="lab-heading">Search Lab</h2></div>
+          <p>Change the record count and target to see how many IDs each search checks.</p>
+        </div>
+        <noscript><p>Enable JavaScript to compare the searches.</p></noscript>
+        <div class="panel lab-panel" id="lab-panel" hidden>
+          <div class="lab-controls">
+            <div class="lab-range-heading">
+              <label for="lab-size">Number of records</label>
+              <span id="lab-size-value" aria-hidden="true"></span>
+            </div>
+            <input id="lab-size" type="range" min="1" max="1000" value="100">
+            <div class="lab-range-limits" aria-hidden="true"><span>1</span><span>1,000</span></div>
+            <label class="lab-scenario" for="lab-scenario">
+              Search for
+              <select id="lab-scenario">
+                <option value="first">The first record</option>
+                <option value="middle">The middle record</option>
+                <option value="last">The last record</option>
+                <option value="missing" selected>A missing record</option>
+              </select>
+            </label>
+            <p class="lab-target" id="lab-target"></p>
+          </div>
+          <div class="lab-chart">
+            <div class="lab-chart-scale"><h3>Comparisons</h3><span>Same scale for both searches</span></div>
+            <dl class="lab-results">
+              <div class="lab-result" id="lab-linear">
+                <dt>Linear search <code>O(n)</code></dt>
+                <dd>
+                  <strong class="lab-comparison-value"></strong>
+                  <meter min="0" max="1" value="0" aria-hidden="true"></meter>
+                  <span class="lab-checked" id="lab-linear-checked"></span>
+                </dd>
+              </div>
+              <div class="lab-result" id="lab-binary">
+                <dt>Binary search <code>O(log n)</code></dt>
+                <dd>
+                  <strong class="lab-comparison-value"></strong>
+                  <meter min="0" max="1" value="0" aria-hidden="true"></meter>
+                  <span class="lab-checked" id="lab-binary-checked"></span>
+                </dd>
+              </div>
+            </dl>
+            <p class="lab-note">Each comparison checks one ID. Linear search checks them in order, as in the Java program. Binary search halves the remaining range on a sorted array. The Big O labels describe worst-case growth.</p>
+            <p class="visually-hidden" id="lab-status" role="status"></p>
+          </div>
         </div>
       </div>
     </section>

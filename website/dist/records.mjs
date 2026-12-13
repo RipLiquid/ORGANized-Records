@@ -136,3 +136,23 @@ export function compareNext(trace) {
   trace.next = next;
   trace.done = trace.match !== null || next === null;
 }
+
+export function compareSearches(recordCount, targetId) {
+  const records = Array.from({ length: recordCount }, (_, index) => ({ id: index + 1 }));
+  const linear = startTrace(records, targetId);
+  while (!linear.done) compareNext(linear);
+
+  const binaryChecks = [];
+  let low = 0;
+  let high = records.length - 1;
+  while (low <= high) {
+    const middle = Math.floor((low + high) / 2);
+    const id = records[middle].id;
+    binaryChecks.push(id);
+    if (id === targetId) break;
+    if (id < targetId) low = middle + 1;
+    else high = middle - 1;
+  }
+
+  return { linearCount: linear.checked.length, binaryChecks };
+}

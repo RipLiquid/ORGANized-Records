@@ -1,4 +1,4 @@
-import { DemoRecords, compareNext, missingId, sampleNotes, startTrace, toRow } from "./records.mjs?v=roster-update";
+import { DemoRecords, compareNext, compareSearches, missingId, sampleNotes, startTrace, toRow } from "./records.mjs?v=search-lab";
 
 const storageKey = "organized-records:patients.txt:v3";
 const sourceRoot = "https://github.com/RipLiquid/ORGANized-Records/blob/7e0f15df/";
@@ -561,3 +561,34 @@ updateDataViews();
 renderProcess();
 saveFile();
 $("reset-demo").disabled = false;
+
+const labSize = $("lab-size");
+const labScenario = $("lab-scenario");
+const labNumber = new Intl.NumberFormat("en-CA");
+
+function renderSearchLab() {
+  const size = labSize.valueAsNumber;
+  const targets = { first: 1, middle: Math.ceil(size / 2), last: size, missing: size + 1 };
+  const target = targets[labScenario.value];
+  const { linearCount, binaryChecks } = compareSearches(size, target);
+
+  $("lab-size-value").textContent = labNumber.format(size);
+  $("lab-target").textContent = `Target ID ${labNumber.format(target)} · ${target > size ? "absent" : "in the list"}`;
+  for (const [id, count] of [["lab-linear", linearCount], ["lab-binary", binaryChecks.length]]) {
+    const result = $(id);
+    const bar = result.querySelector("meter");
+    bar.max = size;
+    bar.value = count;
+    result.querySelector(".lab-comparison-value").textContent = labNumber.format(count);
+  }
+  $("lab-linear-checked").textContent = linearCount === 1
+    ? "Checked ID 1"
+    : `Checked IDs 1–${labNumber.format(linearCount)}`;
+  $("lab-binary-checked").textContent = `Checked ${binaryChecks.length === 1 ? "ID" : "IDs"} ${binaryChecks.map((id) => labNumber.format(id)).join(", ")}`;
+  $("lab-status").textContent = `${plural(size, "record")}. Linear search took ${plural(linearCount, "comparison")}. Binary search took ${plural(binaryChecks.length, "comparison")}.`;
+}
+
+labSize.addEventListener("input", renderSearchLab);
+labScenario.addEventListener("change", renderSearchLab);
+renderSearchLab();
+$("lab-panel").hidden = false;

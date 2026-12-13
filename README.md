@@ -8,6 +8,7 @@ ORGANized Records started as a Grade 12 computer science final project in June 2
 
 - **[Try the terminal](https://ripliquid.github.io/ORGANized-Records/#demo)** to add, find, delete, or restore a sample record and inspect the resulting text file.
 - **[Follow the process tree](https://ripliquid.github.io/ORGANized-Records/#process)** to watch the program process a command or compare records one at a time during a search.
+- **[Use the Search Lab](https://ripliquid.github.io/ORGANized-Records/#search-lab)** to compare how many records linear and binary search check as the dataset grows.
 - **[Explore the ICS4U map](https://ripliquid.github.io/ORGANized-Records/#course)** to connect the project to Ontario’s Grade 12 computer science curriculum and read excerpts from the Java code.
 
 ## Technologies
