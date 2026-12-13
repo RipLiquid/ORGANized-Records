@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
   <title>ORGANized Records | Java Code Breakdown</title>
-  <link rel="stylesheet" href="./styles.css?v=search-lab">
-  <script type="module" src="./app.mjs?v=search-lab"></script>
+  <link rel="stylesheet" href="./styles.css?v=motion-preview">
+  <script type="module" src="./app.mjs?v=motion-preview"></script>
 </head>
 <body>
   <a class="skip" href="#demo">Skip to the code breakdown</a>
@@ -88,7 +88,8 @@
                     <button class="button secondary" type="button" id="finish-search" hidden>Run to result</button>
                   </div>
                   <div class="result" id="result">
-                    <span aria-hidden="true">›</span><p id="terminal-status" role="status">Ready. Choose a sample patient to trace the search.</p>
+                    <span class="result-icon" id="result-icon" aria-hidden="true">›</span>
+                    <p id="terminal-status" role="status">Ready. Choose a sample patient to trace the search.</p>
                   </div>
                   <div id="patient-summary" hidden></div>
                 </div>
@@ -195,7 +196,11 @@
                 <ol class="list-view" id="stack-rows" role="list" tabindex="0" aria-label="Patients on the undo stack"></ol>
               </div>
               <details class="java-details" id="java-details">
-                <summary><span aria-hidden="true">&lt;/&gt;</span> Show the Java</summary>
+                <summary>
+                  <span aria-hidden="true">&lt;/&gt;</span>
+                  <span class="disclosure-closed">Show the Java</span>
+                  <span class="disclosure-open">Hide the Java</span>
+                </summary>
                 <div class="java-snippet">
                   <p id="java-description">The loop returns the first patient whose health card number matches.</p>
                   <pre tabindex="0"><code id="java-code"></code></pre>

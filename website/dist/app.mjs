@@ -3,6 +3,22 @@ import { DemoRecords, compareNext, compareSearches, missingId, sampleNotes, star
 const storageKey = "organized-records:patients.txt:v3";
 const sourceRoot = "https://github.com/RipLiquid/ORGANized-Records/blob/7e0f15df/";
 const $ = (id) => document.getElementById(id);
+const reducedMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+const activeMotion = new WeakMap();
+const enterFrames = [
+  { opacity: .7, transform: "translateY(3px)" },
+  { opacity: 1, transform: "translateY(0)" },
+];
+const countFrames = [
+  { opacity: .75, transform: "translateY(3px) scale(.97)" },
+  { opacity: 1, transform: "translateY(0) scale(1.035)", offset: .65 },
+  { opacity: 1, transform: "translateY(0) scale(1)" },
+];
+const successFrames = [
+  { opacity: .5, transform: "rotate(-12deg) scale(.72)" },
+  { opacity: 1, transform: "rotate(0) scale(1.12)", offset: .64 },
+  { opacity: 1, transform: "rotate(0) scale(1)" },
+];
 
 const actions = {
   add: {
@@ -142,9 +158,30 @@ function plural(count, singular, pluralForm = `${singular}s`) {
   return `${count} ${count === 1 ? singular : pluralForm}`;
 }
 
+function playMotion(node, frames, duration = 170) {
+  activeMotion.get(node)?.cancel();
+  if (reducedMotion?.matches || typeof node.animate !== "function") return;
+  activeMotion.set(node, node.animate(frames, { duration, easing: "cubic-bezier(.2,.75,.25,1)" }));
+}
+
+function updateCount(node, value) {
+  if (node.textContent === value) return;
+  const hadValue = node.textContent !== "";
+  node.textContent = value;
+  if (hadValue) playMotion(node, countFrames);
+}
+
 function status(message, success = false) {
-  $("result").dataset.tone = success ? "success" : "";
-  $("terminal-status").textContent = message;
+  const result = $("result");
+  const text = $("terminal-status");
+  const icon = $("result-icon");
+  const tone = success ? "success" : "";
+  if (text.textContent === message && result.dataset.tone === tone) return;
+  result.dataset.tone = tone;
+  text.textContent = message;
+  icon.textContent = success ? "✓" : "›";
+  playMotion(text, enterFrames, 165);
+  playMotion(icon, success ? successFrames : enterFrames, success ? 230 : 165);
 }
 
 function setProcessState(node, state) {
@@ -169,7 +206,7 @@ function renderEfficiency(route, phase) {
 
   const total = demo.patients.length;
   const checked = trace?.checked.length ?? 0;
-  $("efficiency-count").textContent = `${checked} of ${total} checked`;
+  updateCount($("efficiency-count"), `${checked} of ${total} checked`);
   $("search-steps-empty").hidden = total > 0;
   $("search-steps").replaceChildren(...demo.patients.map((patient, index) => {
     const step = element("li", String(index + 1));
@@ -270,7 +307,7 @@ function revealHighlightedRow(view) {
 function updateDataViews() {
   const lines = $("file-lines");
   lines.replaceChildren();
-  $("file-count").textContent = plural(demo.patients.length, "line");
+  updateCount($("file-count"), plural(demo.patients.length, "line"));
   if (!demo.patients.length) lines.append(element("p", "This file is empty.", "empty-state"));
 
   const linked = $("list-rows");
@@ -589,6 +626,17 @@ function renderSearchLab() {
 }
 
 labSize.addEventListener("input", renderSearchLab);
-labScenario.addEventListener("change", renderSearchLab);
+labSize.addEventListener("change", popLabCounts);
+labScenario.addEventListener("change", () => {
+  renderSearchLab();
+  popLabCounts();
+});
+
+function popLabCounts() {
+  for (const value of document.querySelectorAll(".lab-comparison-value")) {
+    playMotion(value, countFrames);
+  }
+}
+
 renderSearchLab();
 $("lab-panel").hidden = false;
