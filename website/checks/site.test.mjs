@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
-import { DemoRecords, compareNext, missingId, readFile, startTrace } from "../dist/records.mjs";
+import { DemoRecords, compareNext, compareSearches, missingId, readFile, startTrace } from "../dist/records.mjs";
 
 test("append and restart preserve the byte order and the new patient", () => {
   const demo = new DemoRecords();
@@ -61,6 +61,18 @@ test("linear trace stops at the first match or at the end of the list", () => {
   assert.equal(missing.match, null);
   assert.deepEqual(missing.checked, patients.map(({ id }) => id));
   assert.equal(startTrace([], missingId).done, true);
+});
+
+test("Search Lab compares the actual paths for early, middle, late, and missing IDs", () => {
+  assert.deepEqual(compareSearches(1, 2), { linearCount: 1, binaryChecks: [1] });
+  assert.deepEqual(compareSearches(8, 1), { linearCount: 1, binaryChecks: [4, 2, 1] });
+  assert.deepEqual(compareSearches(8, 4), { linearCount: 4, binaryChecks: [4] });
+  assert.deepEqual(compareSearches(8, 8), { linearCount: 8, binaryChecks: [4, 6, 7, 8] });
+  assert.deepEqual(compareSearches(8, 9), { linearCount: 8, binaryChecks: [4, 6, 7, 8] });
+  const large = compareSearches(1000, 1001);
+  assert.equal(large.linearCount, 1000);
+  assert.equal(large.binaryChecks.length, 10);
+  assert.equal(large.binaryChecks.at(-1), 1000);
 });
 
 test("a sequence of deletes undoes in reverse order and restores each index", () => {
@@ -128,7 +140,10 @@ test("static assets enforce a restrictive CSP and keep site execution self-conta
     "base-uri 'none'", "object-src 'none'", "form-action 'none'", "connect-src 'none'"]) {
     assert.ok(html.includes(directive), directive);
   }
-  assert.doesNotMatch(html, /\bon[a-z]+\s*=|<\s*(iframe|form|object|embed|input)\b/iu);
+  assert.doesNotMatch(html, /\bon[a-z]+\s*=|<\s*(iframe|form|object|embed)\b/iu);
+  const inputs = [...html.matchAll(/<input\b[^>]*>/giu)].map(([tag]) => tag);
+  assert.equal(inputs.length, 1);
+  assert.match(inputs[0], /\bid="lab-size" type="range" min="1" max="1000"/u);
   assert.match(html, /<script type="module" src="\.\/app\.mjs(?:\?v=[a-z0-9-]+)?"><\/script>/u);
   assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\s*\(|new Function|\bfetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|document\.cookie/u);
   assert.doesNotMatch(css, /@import|url\(["']?https?:/iu);

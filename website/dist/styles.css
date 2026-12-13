@@ -167,6 +167,7 @@ select { width: 100%; min-height: 2.75rem; padding: .42rem 2.45rem .42rem .68rem
 .comparison-chart meter::-moz-meter-bar { background: var(--meter-fill); border-radius: .35rem; }
 .efficiency-body details { margin-top: .38rem; }
 .efficiency-body summary { padding-block: .32rem; }
+.efficiency-lab-link { display: inline-block; margin-top: .4rem; font-weight: 700; }
 .undo-costs dd { margin: .18rem 0 .65rem; }
 .undo-costs div:last-child dd { margin-bottom: 0; }
 .tab-bar { display: flex; padding-inline: .8rem; gap: .35rem; border-bottom: 1px solid var(--line); background: #0f1928; }
@@ -210,6 +211,36 @@ summary:hover { color: var(--text); }
 .guided strong { color: var(--accent-strong); font: 700 1rem var(--display); }
 .guided span { color: var(--muted); font-size: .84rem; margin-top: .16rem; }
 
+.lab-section { padding-block: clamp(2.6rem, 5.5vw, 5rem); border-top: 1px solid var(--line); }
+.lab-panel { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.6fr); }
+.lab-controls, .lab-chart { min-width: 0; padding: clamp(1rem, 2.6vw, 1.7rem); }
+.lab-controls { background: #132136; border-right: 1px solid var(--line); }
+.lab-range-heading, .lab-chart-scale { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem .7rem; }
+.lab-controls label { color: var(--text); font-weight: 800; }
+#lab-size-value { font: 700 1.2rem var(--mono); color: var(--accent-strong); }
+#lab-size { display: block; width: 100%; height: 2.75rem; margin: .25rem 0 0; accent-color: var(--accent); cursor: pointer; }
+.lab-range-limits { display: flex; justify-content: space-between; color: var(--muted); font: .82rem var(--mono); }
+.lab-scenario { display: block; margin-top: 1.25rem; }
+.lab-scenario select { display: block; width: 100%; margin-top: .3rem; }
+.lab-target { margin-top: .7rem; color: var(--accent-strong); font: .84rem/1.5 var(--mono); }
+.lab-chart-scale h3 { font-size: 1.3rem; }
+.lab-chart-scale span, .lab-checked, .lab-note { color: var(--muted); font-size: .88rem; }
+.lab-results { display: grid; gap: .68rem; margin: .85rem 0; }
+.lab-result { min-width: 0; padding: .7rem .85rem; background: var(--inset); border: 1px solid var(--line); border-radius: .45rem; }
+.lab-result dt { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem .65rem; font-weight: 800; }
+.lab-result dt code { color: var(--accent-strong); font-size: .82rem; }
+#lab-binary dt code { color: var(--green); }
+.lab-result dd { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .2rem .8rem; margin: .22rem 0 0; }
+.lab-comparison-value { grid-column: 2; grid-row: 1; font: 700 clamp(1.2rem, 3vw, 1.8rem) var(--mono); }
+.lab-result meter { grid-column: 1; grid-row: 1; appearance: none; display: block; width: 100%; height: .65rem; border: 0; border-radius: .35rem; background: #253950; --lab-meter-fill: var(--accent); }
+#lab-binary meter { --lab-meter-fill: var(--green); }
+.lab-result meter::-webkit-meter-bar { background: #253950; border: 0; border-radius: .35rem; }
+.lab-result meter::-webkit-meter-optimum-value { background: var(--lab-meter-fill); border-radius: .35rem; }
+.lab-result meter::-moz-meter-bar { background: var(--lab-meter-fill); border-radius: .35rem; }
+.lab-checked { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.lab-note { max-width: 38rem; }
+#lab-status { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+
 .course-section { border-top: 1px solid var(--line); background: #0e1826; }
 .course-intro { max-width: 42rem; color: var(--muted); margin-top: -.6rem; margin-bottom: 1.4rem; }
 .curriculum { border-top: 1px solid #314860; }
@@ -244,7 +275,8 @@ summary:hover { color: var(--text); }
 @media (max-width: 43rem) {
   .shell { width: min(calc(100% - 2rem), 72rem); }
   .header-inner { padding-block: .7rem; flex-wrap: wrap; gap: .45rem 1.1rem; min-height: 0; }
-  .hero-inner, .workbench { grid-template-columns: 1fr; }
+  .hero-inner, .workbench, .lab-panel { grid-template-columns: 1fr; }
+  .lab-controls { border-right: 0; border-bottom: 1px solid var(--line); }
   .hero-inner { padding-block: 2.7rem 1.45rem; }
   .hero-figure { min-height: 12.75rem; width: min(100%, 25rem); }
   .art-file { width: min(87%, 21rem); }
