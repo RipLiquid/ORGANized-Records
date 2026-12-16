@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
   <title>ORGANized Records | Java Code Breakdown</title>
-  <link rel="stylesheet" href="./styles.css?v=motion-preview">
-  <script type="module" src="./app.mjs?v=motion-preview"></script>
+  <link rel="stylesheet" href="./styles.css?v=search-prediction">
+  <script type="module" src="./app.mjs?v=search-prediction"></script>
 </head>
 <body>
   <a class="skip" href="#demo">Skip to the code breakdown</a>
@@ -244,10 +244,28 @@
               </select>
             </label>
             <p class="lab-target" id="lab-target"></p>
+            <section class="lab-prediction" id="search-prediction" aria-labelledby="lab-prediction-heading" tabindex="-1">
+              <h3 id="lab-prediction-heading">Predict, then run</h3>
+              <button class="button secondary" type="button" id="lab-prediction-start">Start exercise</button>
+              <div id="lab-prediction-choices" hidden>
+                <fieldset>
+                  <legend>Which search will check fewer IDs?</legend>
+                  <label><input type="radio" name="lab-prediction" value="linear"> Linear search</label>
+                  <label><input type="radio" name="lab-prediction" value="binary"> Binary search</label>
+                  <label><input type="radio" name="lab-prediction" value="tie"> Same number</label>
+                </fieldset>
+                <div class="lab-prediction-actions">
+                  <button class="button primary" type="button" id="lab-prediction-run" disabled>Run both searches</button>
+                  <button class="button secondary" type="button" id="lab-prediction-end">Exit exercise</button>
+                </div>
+              </div>
+            </section>
           </div>
           <div class="lab-chart">
-            <div class="lab-chart-scale"><h3>Comparisons</h3><span>Same scale for both searches</span></div>
-            <dl class="lab-results">
+            <div class="lab-chart-scale"><h3>Comparisons</h3><span id="lab-chart-scale">Same scale for both searches</span></div>
+            <p class="lab-prediction-feedback" id="lab-prediction-feedback" tabindex="-1" hidden></p>
+            <p class="lab-prediction-waiting" id="lab-prediction-waiting" hidden>Make a prediction and run both searches to see the comparisons.</p>
+            <dl class="lab-results" id="lab-results">
               <div class="lab-result" id="lab-linear">
                 <dt>Linear search <code>O(n)</code></dt>
                 <dd>
@@ -278,7 +296,7 @@
           <div><p class="eyebrow"><span></span> GRADE 12 COMPUTER SCIENCE</p><h2 id="course-heading">The ICS4U map</h2></div>
           <a class="button outline" href="https://www.edu.gov.on.ca/eng/curriculum/secondary/computer10to12_2008.pdf#page=57">Open Ontario’s ICS4U curriculum</a>
         </div>
-        <p class="course-intro">Explore the expectations this project illustrates. Each topic points to a terminal action, a Java class, or a test from the project.</p>
+        <p class="course-intro">Explore the expectations this project illustrates through the Java code, the terminal walkthrough, and the Search Lab.</p>
         <div class="curriculum">
           <article class="course-row">
             <span class="course-code">A3.1</span>
@@ -289,6 +307,11 @@
             <span class="course-code">A3.2</span>
             <div><h3>Trace a linear search</h3><p>Watch the program check every node until it finds a match. This illustrates the linear-search part of the expectation using a linked list.</p></div>
             <a href="#demo" data-guide="find">Trace a search</a>
+          </article>
+          <article class="course-row">
+            <span class="course-code">C2.2</span>
+            <div><h3>Compare search efficiency</h3><p>Predict which search checks fewer records, then compare the counts and see how they change with the record count and target.</p></div>
+            <a href="#search-prediction">Try Predict, then run</a>
           </article>
           <article class="course-row">
             <span class="course-code">A2.1 · C1.2</span>

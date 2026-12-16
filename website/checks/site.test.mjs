@@ -142,8 +142,9 @@ test("static assets enforce a restrictive CSP and keep site execution self-conta
   }
   assert.doesNotMatch(html, /\bon[a-z]+\s*=|<\s*(iframe|form|object|embed)\b/iu);
   const inputs = [...html.matchAll(/<input\b[^>]*>/giu)].map(([tag]) => tag);
-  assert.equal(inputs.length, 1);
   assert.match(inputs[0], /\bid="lab-size" type="range" min="1" max="1000"/u);
+  assert.deepEqual(inputs.slice(1), ["linear", "binary", "tie"].map((value) =>
+    `<input type="radio" name="lab-prediction" value="${value}">`));
   assert.match(html, /<script type="module" src="\.\/app\.mjs(?:\?v=[a-z0-9-]+)?"><\/script>/u);
   assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\s*\(|new Function|\bfetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|document\.cookie/u);
   assert.doesNotMatch(css, /@import|url\(["']?https?:/iu);

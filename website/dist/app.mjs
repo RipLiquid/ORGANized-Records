@@ -602,16 +602,34 @@ $("reset-demo").disabled = false;
 const labSize = $("lab-size");
 const labScenario = $("lab-scenario");
 const labNumber = new Intl.NumberFormat("en-CA");
+const labPredictionStart = $("lab-prediction-start");
+const labPredictionRun = $("lab-prediction-run");
+const labPredictionChoices = $("lab-prediction-choices");
+const labPredictionFeedback = $("lab-prediction-feedback");
+const labPredictions = [...labPredictionChoices.querySelectorAll("input")];
+const labResults = $("lab-results");
 
-function renderSearchLab() {
+function renderSearchLab(prediction = null) {
   const size = labSize.valueAsNumber;
   const targets = { first: 1, middle: Math.ceil(size / 2), last: size, missing: size + 1 };
   const target = targets[labScenario.value];
-  const { linearCount, binaryChecks } = compareSearches(size, target);
+  const targetId = labNumber.format(target);
+  const showResults = labPredictionChoices.hidden || prediction !== null;
 
   $("lab-size-value").textContent = labNumber.format(size);
-  $("lab-target").textContent = `Target ID ${labNumber.format(target)} · ${target > size ? "absent" : "in the list"}`;
-  for (const [id, count] of [["lab-linear", linearCount], ["lab-binary", binaryChecks.length]]) {
+  $("lab-target").textContent = `Target ID ${targetId} · ${target > size ? "absent" : "in the list"}`;
+  $("lab-chart-scale").hidden = !showResults;
+  $("lab-prediction-waiting").hidden = showResults;
+  labResults.hidden = !showResults;
+  labPredictionFeedback.hidden = prediction === null;
+  if (!showResults) {
+    $("lab-status").textContent = "";
+    return;
+  }
+
+  const { linearCount, binaryChecks } = compareSearches(size, target);
+  const binaryCount = binaryChecks.length;
+  for (const [id, count] of [["lab-linear", linearCount], ["lab-binary", binaryCount]]) {
     const result = $(id);
     const bar = result.querySelector("meter");
     bar.max = size;
@@ -621,19 +639,68 @@ function renderSearchLab() {
   $("lab-linear-checked").textContent = linearCount === 1
     ? "Checked ID 1"
     : `Checked IDs 1–${labNumber.format(linearCount)}`;
-  $("lab-binary-checked").textContent = `Checked ${binaryChecks.length === 1 ? "ID" : "IDs"} ${binaryChecks.map((id) => labNumber.format(id)).join(", ")}`;
-  $("lab-status").textContent = `${plural(size, "record")}. Linear search took ${plural(linearCount, "comparison")}. Binary search took ${plural(binaryChecks.length, "comparison")}.`;
+  $("lab-binary-checked").textContent = `Checked ${binaryCount === 1 ? "ID" : "IDs"} ${binaryChecks.map((id) => labNumber.format(id)).join(", ")}`;
+  $("lab-status").textContent = `${plural(size, "record")}. Linear search took ${plural(linearCount, "comparison")}. Binary search took ${plural(binaryCount, "comparison")}.`;
+
+  if (prediction !== null) {
+    const fewer = linearCount < binaryCount ? "linear" : "binary";
+    const outcome = linearCount === binaryCount ? "tie" : fewer;
+    const result = {
+      linear: "Linear search checked fewer IDs.",
+      binary: "Binary search checked fewer IDs.",
+      tie: "Both searches checked the same number of IDs.",
+    };
+    const linearPath = target > size
+      ? "Linear search reached the end of the list."
+      : `Linear search checked IDs in order until it reached ${targetId}.`;
+    const binaryStart = labNumber.format(binaryChecks[0]);
+    let binaryPath = `Binary search started at ID ${binaryStart} and halved the remaining range after each miss.`;
+    if (binaryCount === 1 && target <= size) binaryPath = `Binary search found ID ${targetId} on its first check.`;
+    const verdict = prediction === outcome ? "Correct." : "Your prediction was off.";
+    labPredictionFeedback.textContent = `${verdict} ${result[outcome]} ${linearPath} ${binaryPath}`;
+  }
 }
 
-labSize.addEventListener("input", renderSearchLab);
+function resetLabPrediction() {
+  for (const choice of labPredictions) choice.checked = false;
+  labPredictionRun.disabled = true;
+  renderSearchLab();
+}
+
+labSize.addEventListener("input", resetLabPrediction);
 labSize.addEventListener("change", popLabCounts);
 labScenario.addEventListener("change", () => {
-  renderSearchLab();
+  resetLabPrediction();
   popLabCounts();
+});
+labPredictionStart.addEventListener("click", () => {
+  labSize.value = "100";
+  labScenario.value = "first";
+  labPredictionStart.hidden = true;
+  labPredictionChoices.hidden = false;
+  resetLabPrediction();
+  labPredictions[0].focus();
+});
+labPredictionChoices.addEventListener("change", () => {
+  labPredictionRun.disabled = false;
+  renderSearchLab();
+});
+labPredictionRun.addEventListener("click", () => {
+  const choice = labPredictions.find((option) => option.checked);
+  renderSearchLab(choice.value);
+  popLabCounts();
+  labPredictionFeedback.focus();
+});
+$("lab-prediction-end").addEventListener("click", () => {
+  labPredictionChoices.hidden = true;
+  labPredictionStart.hidden = false;
+  resetLabPrediction();
+  labPredictionStart.focus();
 });
 
 function popLabCounts() {
-  for (const value of document.querySelectorAll(".lab-comparison-value")) {
+  if (labResults.hidden) return;
+  for (const value of labResults.querySelectorAll(".lab-comparison-value")) {
     playMotion(value, countFrames);
   }
 }
