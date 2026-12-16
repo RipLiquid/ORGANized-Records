@@ -226,6 +226,16 @@ summary:hover { color: var(--text); }
 .lab-scenario { display: block; margin-top: 1.25rem; }
 .lab-scenario select { margin-top: .3rem; }
 .lab-target { margin-top: .7rem; color: var(--accent-strong); font: .84rem/1.5 var(--mono); }
+.lab-prediction { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.lab-prediction h3 { margin-bottom: .7rem; font-size: 1.12rem; }
+.lab-prediction fieldset { margin: 0; padding: 0; border: 0; }
+.lab-prediction legend { margin-bottom: .4rem; padding: 0; color: var(--muted); font-size: .88rem; }
+.lab-prediction label { display: flex; gap: .55rem; align-items: center; width: fit-content; min-height: 2.25rem; font-size: .88rem; cursor: pointer; }
+.lab-prediction input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
+.lab-prediction-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+.lab-prediction-waiting, .lab-prediction-feedback { margin-block: .85rem; padding: .75rem .85rem; border: 1px solid var(--line); border-radius: .45rem; font-size: .9rem; }
+.lab-prediction-waiting { border-style: dashed; color: var(--muted); }
+.lab-prediction-feedback { background: #132136; border-color: #3a5878; }
 .lab-chart-scale h3 { font-size: 1.3rem; }
 .lab-chart-scale span, .lab-checked, .lab-note { color: var(--muted); font-size: .88rem; }
 .lab-results { display: grid; gap: .68rem; margin: .85rem 0; }
